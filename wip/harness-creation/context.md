@@ -1,0 +1,12 @@
+# Context: Harness Creation
+
+**Goal**: Define what makes a useful, tool-agnostic agent "harness" and what belongs in a default harness distributed to teams. Focus on tool-agnostic features (AGENTS.md, skills, script-driven skill creation, skills that trigger scripts for repeatability), NOT on which coding tool (opencode vs pi vs claude, etc.) to use.
+**Current State**: Active storm session and process write-up in progress. Working layer model: (1) Constitution = AGENTS.md; (2) Procedural memory = skills (lazy-loaded); (3) Deterministic muscle = scripts called by skills; (4) Distribution = versioning/install/update across teams; (5) Feedback = telemetry/evaluation. Guiding principle: judgment in prose, determinism in scripts. Single source of truth + thin per-tool shims (symlinks e.g. CLAUDE.md -> AGENTS.md). Working principle: "script = source of truth; MCP tool = thin wrapper for distributed case". Crystallization design: script detects (N>=3), sidecar observer judges/drafts, human-gated proposal PR. DECISION: Skills-over-MCP = best practice for distributable/centrally-administered harnesses; skills + scripts = best for personal harness growth. Approach: maintain `writeup.md` (process-oriented guide with Decision log per chapter) alongside discussion. Files in this session: `context.md`, `discussion.md`, `writeup.md`.
+**Open Questions**:
+- Audience and pain point (developers only or mixed roles; what pain triggered this: inconsistent output, onboarding, skill sprawl) — still unconfirmed from Trainer.
+- Default harness / minimal default pack contents: minimal core + opt-in packs, or batteries-included?
+- How to test skill trigger precision/recall of descriptions?
+- Observer design and log format (JSONL breadcrumb schema).
+- How a script becomes an MCP tool wrapper (interface conventions; which scripts qualify — those operating on shared/org resources vs local working tree).
+- Update/versioning story for distributed harness across teams.
+**Key Constraints**: Tool-agnostic. Context budget is finite (skill descriptions are always loaded; MCP tool descriptions also consume context; keep default set small). Scripts must be idempotent with --dry-run and clear errors. No secrets in harness. Quarantined to wip/ until graduated. Host support for Skills-over-MCP still maturing (SEP-2640 Final, but SDK/host support in progress). Server-side tools cannot see the user's local filesystem unless run as a local server or passed args.
