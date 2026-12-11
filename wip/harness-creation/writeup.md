@@ -2,7 +2,7 @@
 
 > Status: working draft from a storm session. Written as a guide to the *process* of creating a harness (personal or distributed), not just the end result. Tool-agnostic on purpose: no opencode-vs-claude-vs-pi arguments.
 
-**Intended reader**: Someone who wants to build an agent harness, either for themselves or to distribute to a team. (TBD: confirm audience.)
+**Intended reader**: Developers building an agent harness—either for themselves or to distribute to a team *(decided by Trainer, 2026-12-11; mixed roles parked as future scope)*.
 
 **Core principles (so far)**
 - Judgment goes in prose; determinism goes in scripts.
@@ -26,13 +26,16 @@ A skill is a directory with SKILL.md (YAML frontmatter name + description) plus 
 
 > **Box: Description budget**
 > - Descriptions are always-loaded context and also the routing signal. Target is **short AND discriminating**, not merely short.
+> - **Two budgets coexist (DECIDED)**: (1) a **per-description** limit (~200 chars, still a hypothesis to test; enforced as a lint rule) AND (2) a **total description-bytes cap** across the whole **enabled set** (core + whatever opt-in skills a person has enabled; exact byte number = **OPEN**).
+> - **Discover wide, add narrow**: a large external catalog costs zero context until a skill is enabled (cf. Aperture in Chapter 7). The total-bytes budget applies regardless of delivery path because the local lint engine checks the enabled set.
 > - **Draft rules**: one sentence on *what*, one on *when*; no examples, no boosters (`IMPORTANT`/`MUST`/`CRITICAL`), nothing duplicating the body. Details belong in the `SKILL.md` body or a `references/` tree loaded on demand.
-> - **Measure two things**: (1) total description bytes across the harness via a deterministic lint script; (2) trigger precision/recall on a small should-fire / should-not-fire prompt set, before and after shortening.
-> - **Hypothesis, not rule**: a Skills-over-MCP working group member proposed ~200 chars per description for runtime discovery—treat this as a hypothesis to test, not a rule. Specific budget number = **OPEN**.
+> - **Measure two things**: (1) total description bytes across the enabled set via the deterministic lint engine; (2) trigger precision/recall on a small should-fire / should-not-fire prompt set, before and after shortening.
+> - **Hypothesis, not rule**: a Skills-over-MCP working group member proposed ~200 chars per description for runtime discovery—treat this as a hypothesis to test, not a rule. Specific total enabled-set bytes cap = **OPEN**.
 > - **Evidence caveat**: the cited evidence tests system prompts and *tool* descriptions (e.g., cutting the `TodoWrite` description from ~9,100 chars to a one-liner + status enum). Applying this to *skill* descriptions is our inference, not something the sources measured.
 
 **Decision log**
-- Why keep the default set small: every description costs context in every session.
+- Why keep the default set small: every enabled description costs context in every session.
+- Two budgets (2026-12-11): per-description limit (~200-char hypothesis, lint rule) + total description-bytes cap over the whole enabled set (core + opted-in skills).
 - Short descriptions: inference from tool-description evidence; verify with trigger tests.
 
 ### 3. Move repeatable steps into scripts
@@ -42,7 +45,7 @@ If a step must run identically every time (scaffolding, linting, report formatti
 - Scripts vs narrow tools (tension): "anything scriptable should be scripted" vs Anthropic's *Unhobbling* warning that narrow tools become a ceiling because the author decides in advance what the model can do. Resolution (Biwa): script mechanics where value comes from execution; don't script problem-solving paths; keep narrow tools that enforce a boundary or that testing shows are useful.
 
 ### 4. Script the skill creation
-A `new-skill <name>` scaffold that generates SKILL.md frontmatter, a scripts/ folder and a stub example, plus a linter that validates it. Making a skill should be easier than skipping it.
+A `new-skill <name>` scaffold that generates SKILL.md frontmatter, a scripts/ folder and a stub example, plus a linter that validates it. Making a skill should be easier than skipping it. *(Note on lint overlap: `new-skill` calls the same single lint engine used by `retro` and by the optional standalone `skill-lint` CLI / CI check in Chapter 8—one engine, multiple entry points.)*
 
 ### 5. Close the loop: post-session improvement
 Harnesses grow from real work—at root, the crystallization principle (*"anything done three times is worth automating"*). Rather than building automated background machinery for v1, the primary loop is a user-driven **retro**.
@@ -142,6 +145,7 @@ Each model has a "goldilocks zone" of structure, and that zone shifts as models 
 - Caveats: host support still being implemented; context savings come from catalog policy (what you list), not from MCP itself; MCP tool descriptions also cost context, so wrappers should be few and coarse-grained; scripts inside remote skills are the weak spot (spec treats skill content as untrusted; host-side execution needs per-skill approval).
 - Recommended pattern: scripts remain the source of truth (tested locally, runnable in CI); an MCP tool is a thin wrapper over the script for the distributed case; the skill says when/how to use the tool.
 - Keep the git repo as source of truth; MCP is a publish target. Clients lacking the extension see ordinary resources.
+- **Developer-pack distribution split (DECIDED, 2026-12-11)**: for the developer-scoped pack, both paths sit side by side—developers get the **core** harness via git repo, while **opt-in** extras live in an admin-maintained Skills-over-MCP catalog outside the core repo (with controlled-npm and manual copy-paste fallbacks; see *Minimal default pack*).
 
 > **Sidebar — Case study: Tailscale Aperture** (`https://tailscale.com/docs/aperture/skills`, last validated Nov 10, 2026)
 >
@@ -166,13 +170,51 @@ Each model has a "goldilocks zone" of structure, and that zone shifts as models 
 Sources: https://modelcontextprotocol.io/extensions/skills/overview ; https://modelcontextprotocol.io/seps/2640-skills-extension (SEP-2640, Final, merged 2026-09-13); https://claude.com/resources/articles/skills-over-mcp-tasks-and-more (public beta, Nov 2026); https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/delivering-agent-skills-over-mcp/4562722 ; https://tailscale.com/docs/aperture/skills
 
 ### 8. Keep it healthy
-Lint skills in CI, catch rot (renamed commands, dead references) through lint and the retro/prune review, and keep secrets out of the harness. Usage telemetry on which skills fire is **optional and deferred** (not in v1; it would come with the parked automated observer).
+Lint skills in CI, catch rot (renamed commands, dead references) through lint and the retro/prune review, and keep secrets out of the harness. Usage telemetry on which skills fire is **optional and deferred** (not in v1; it would come with the parked automated observer). *(Note on lint overlap: Chapter 4's `new-skill`, Chapter 5's `retro`, and Chapter 8's standalone `skill-lint` CLI / CI check share **one lint engine** with multiple entry points; the engine itself lives in core, while the standalone `skill-lint` CLI and CI wiring are optional add-ins.)*
+
+### Minimal default pack (DRAFT, developer-scoped)
+> *Status: **PARTIALLY DECIDED** (2026-12-11, round 5 continued) — pack shape (`core + opt-in`), core list, shared lint engine, and three-tier delivery fallbacks are **DECIDED**; safety baseline content and which opt-in skills ship first remain **DRAFT / OPEN**.*
+
+- **Framing**: *"What would you be embarrassed to ship without?"*
+- **Pack shape (DECIDED)**: **core + opt-in**. Developers get the **core** git repo; the **opt-in** catalog is maintained by an **admin outside the core repo**.
+- **Two-budget model (DECIDED)**: two budgets coexist—(1) a **per-description** limit (`~200 chars`, still a hypothesis to test; enforced as a lint rule) AND (2) a **total description-bytes cap** over the whole **enabled set** (core + whatever opt-in skills a person has enabled; exact byte number = **OPEN**). Core items pay context rent in every session; a large opt-in catalog costs nothing until a skill is enabled (*discover wide, add narrow*; cf. Aperture in Chapter 7). The total-bytes budget applies across all delivery paths below because the local lint engine checks the enabled set.
+- **Core (DECIDED)**:
+  - `AGENTS.md` template (repo purpose + non-obvious gotchas, with placeholders).
+  - `new-skill` scaffold script (calls the shared lint engine at creation; see Chapter 4).
+  - `retro` skill (supports both staging tiers: Tier 1 plan-and-approve and Tier 2 worktree + PR; uses the shared lint engine; see Chapter 5).
+  - Safety baseline (**content OPEN / undrafted** — next topic candidate; e.g., secret hygiene, confirm before destructive commands, what to ask before acting).
+  - **Shared lint engine underneath** (single lint engine lives in core because `new-skill` and `retro` depend on it; only the standalone `skill-lint` CLI and CI wiring are **optional add-ins**, since most developers won't need `skill-lint` standalone).
+- **Opt-in catalog (DECIDED architecture; specific skills DRAFT)**:
+  - Opting in means enabling additional skills/resources provided by an **admin outside the core repo**, like a plugin/skills marketplace for dev tools without needing to `npm install` everything.
+  - When served over **Skills-over-MCP**, a simple web portal lets a developer enable skills for their account.
+  - **OUR INFERENCE** *(not verified in any implementation)*: a per-account filtered `skills/list` plus lookup by URI fits the Skills-over-MCP spec (servers may return partial listings), so a portal would just edit an account's enabled set.
+  - **OUR INFERENCE**: Tailscale Aperture (admins add sources, grants decide visibility, users add to *Your skills*) already behaves like this portal; a custom portal could be minimal—a config file of grants plus a toggle page.
+  - **OUR INFERENCE**: catalog additions should use Aperture's *Reviewed* pattern (admin approves upstream changes before anyone receives them).
+  - **OUR INFERENCE**: MCP tool descriptions count against the context budget, so MCP wrappers should stay coarse-grained.
+  - **Example opt-in skills (DRAFT — examples only; which ship first = OPEN)**: code review, git / worktree helpers, verification skill.
+- **Delivery tiers (DECIDED fallbacks)** *(Note: npm is a **fallback**, not the main mechanism)*:
+
+  | Tier | Mechanism | Benefits | Tradeoffs & guardrails |
+  | --- | --- | --- | --- |
+  | **Preferred** | **Skills-over-MCP** with portal-enabled per-account skills | Central updates, *Reviewed* gate, per-account enablement, integrity digests (SHA-256) | Requires host support for Skills-over-MCP (still maturing). |
+  | **Fallback A** | **npm package** from a **controlled repo/registry** *(fallback only)* | Versioning, reviewable source | No per-account filtering or live updates; pin versions, review at publish step to match *Reviewed* pattern, and treat packages as untrusted content since skills can carry scripts. |
+  | **Fallback B** | **Manual copy-and-paste** | Works anywhere (no host extension or registry needed) | No update path (a pasted copy is a snapshot its owner must keep fresh); no review or integrity gate. |
+
+- **Day-one pruning cue (Golshi)**: include a README note saying *"delete anything you don't use"* to teach pruning on day one.
 
 ## Open items for the write-up
-- Confirm audience and pain point.
-- Minimal core + opt-in packs vs batteries-included default harness.
+- Audience **RESOLVED**: **Developers** (decided by Trainer, 2026-12-11; mixed roles parked in *Future scope*). Still open: confirm triggering pain point (inconsistent output, onboarding, skill sprawl, etc.).
+- ~~Core vs opt-in packs split~~ **RESOLVED**: **core + opt-in** (developers get the core repo; opt-in extras live in an admin-maintained catalog outside the core repo, delivered via Skills-over-MCP with controlled-npm and manual copy-paste fallbacks).
+- ~~Minimal default pack core contents (keep/cut)~~ **RESOLVED**: core = `AGENTS.md` template, `new-skill`, `retro`, and safety baseline (with the shared lint engine underneath).
+- ~~Lint tool shape (baseline vs standalone add-in)~~ **RESOLVED**: single lint engine in core (`new-skill` and `retro` depend on it); standalone `skill-lint` CLI and CI wiring are optional add-ins.
+- ~~Budget shape (per-description vs total bytes)~~ **RESOLVED**: two budgets coexist — per-description limit (~200 chars hypothesis, lint rule) AND total description-bytes cap over the whole enabled set.
+- **Safety baseline content** (**OPEN / undrafted** — next topic candidate).
+- **Exact bytes-budget number** for total description bytes across the enabled set (**OPEN**; also test the ~200 chars per-description hypothesis).
+- **Which opt-in skills ship first** (**OPEN**; code review, git/worktree helpers, verification skill are examples only).
+- **Portal minimum requirements** for per-account Skills-over-MCP enablement (**OPEN**).
+- **Who reviews catalog additions** under the *Reviewed* gate (**OPEN**).
+- **Fallback npm controlled-repo setup details** (**OPEN**).
 - Worked example / sample repo layout.
-- Description budget number (test ~200 chars hypothesis).
 - How to test trigger precision/recall.
 - Retro proposal size threshold between Tier 1 (plan-and-approve) vs Tier 2 (worktree/PR), and confirm Biwa's selection rule.
 - How the agent decides when to **offer** a retro (what counts as "a bunch of hard tasks or corrections").
@@ -183,6 +225,17 @@ Lint skills in CI, catch rot (renamed commands, dead references) through lint an
 - Usage telemetry for pruning (deferred with automated observer).
 - Precedence and conflict-lint rule across layered skills.
 - Model-specific caveat for mixed-model distributions.
+
+## Future scope: mixed roles (parked)
+Trainer first answered "mixed roles" for the intended audience; the team explored what that would change, then scoped back to **developers** for now to focus on the code side. Below are the parked ideas from that exploration *(our inferences, not from sources)*:
+- Retro default would shift to **Tier 1 (plan and approve)** since non-developers lack a repo/PR workflow; Tier 2 stays for dev packs and locked-down environments.
+- A **conversational skill-creator** (interviews the person and writes the skill, with the scaffold script underneath).
+- **Role-filtered catalogs** (discover wide, add narrow — cf. Tailscale Aperture in Chapter 7); context budget matters even more in mixed libraries.
+- **Admin-side lint** on the shared library rather than per-person CI.
+- **Plain-language retro proposals** for non-technical users (explaining what would change in plain words).
+- **Safety baseline** would be even more important in the core.
+- **Open fork (reconciled for dev scope, 2026-12-11)**: the earlier `'non-devs get chat/MCP, devs get repo'` fork is superseded for the developer scope—developers get *both* (the repo-based core + an admin-run Skills-over-MCP catalog for opt-in extras). The chat-UI / server-side-execution exposure for non-developers remains parked here as future scope.
+- **Unanswered questions**: where non-developers work (terminal/IDE vs chat UI); who maintains shared packs (one admin vs per-role leads).
 
 ## References
 - Lance Martin, *Unhobbling Agent Harnesses* (Dec 8, 2026): https://claude.dev/blog/unhobbling-agent-harnesses/

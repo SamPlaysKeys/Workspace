@@ -42,3 +42,44 @@ Trainer opened a storm session on harness creation. Ideas raised:
   - #3 **Authority**: never patch the live harness directly; must stage a proposal in two tiers: Tier 1 **plan-and-approve** (small changes) or Tier 2 **worktree + PR** (larger changes or locked-down environments). Biwa suggested a selection rule (small -> plan-and-approve; large or locked-down -> worktree/PR; policy can force PR tier); exact size threshold = **OPEN**.
 - Spe-chan / Rudolf / Creek / Golshi notes: adopt Hermes' patch-first anti-sprawl order (loaded -> umbrella -> support file -> new skill) and description-budget replacement check; "do not save" list (env-specific failures, negative claims, transient resolved errors, one-off narratives, unresolved failures as methods); personal layer first before reviewed promotion to shared/team library (cf. Aperture *Reviewed* mode). Golshi: *"the agent just says 'you corrected me three times, want that written down?'"*
 - DECISIONS recorded: retro triggers (user-requested + agent-offered), tiered input (bookkeeping primary, transcript fallback), staged proposal authority (Tier 1 plan-and-approve / Tier 2 worktree+PR; hard invariant: no direct live edits); automated observer **PARKED** as a future project.
+
+## 2026-12-11 (round 5)
+- Trainer asked to commit and push; done as commit `ecfadf0` on `main` (3 files, pre-commit leak scan passed).
+- Biwa's framing questions for the minimal default pack (audience, context budget in bytes, core+opt-in vs bundle). Spe-chan's starter candidates, Creek's safety baseline, Golshi's *"delete anything you don't use"* README.
+- Audience: Trainer first said mixed roles; team explored consequences (Biwa's table: Tier 1 default, conversational skill-creator, admin-side lint, role-filtered catalog; Creek: safety baseline into core, plain-language proposals; Golshi: do non-devs even see a harness; Tachyon: chat client over MCP with server-side execution for non-devs vs repo-based for devs). Trainer then reconsidered Golshi's point and **DECIDED** to scope to developers for now to focus on the code side. Mixed-roles ideas parked as future scope.
+- Rudolf's developer-scoped core list (Spe-chan's draft) recorded as DRAFT; Trainer approved recording but has not yet made keep/cut decisions.
+
+## 2026-12-11 (round 5, continued)
+- **Trainer's answers to the four inconsistencies and keep/cut**:
+  - Pack shape = **core + opt-in** (resolving minimal core + opt-in vs batteries-included).
+  - Two budgets coexist: per-description limit (~200 chars, still a hypothesis; lint rule) AND total description-bytes cap over the whole **enabled set** (core + opted-in skills). A large catalog costs nothing until enabled (*discover wide, add narrow*).
+  - Distribution split: developers get the **core repo**; the opt-in **Skills-over-MCP catalog** is maintained by an **admin outside the core repo** (reconciling Chapter 7 with the dev-scoped pack and superseding the earlier non-dev/dev fork for the dev scope).
+  - Opt-in meaning: enabling additional skills/resources provided by the admin—like a plugin/skills marketplace for dev tools without needing to `npm install` everything; over MCP, a simple web portal lets a person enable skills for their account.
+  - Keep/cut kneejerk: all draft core items belong in baseline, though `skill-lint` could be an add-in since most wouldn't need it standalone.
+- **Biwa's reading (approved by Trainer)**:
+  - Two budgets (per-description lint rule + total enabled-set bytes cap).
+  - **One lint engine with several entry points** (`new-skill` calls it at creation; CI and `retro` call the same rules); the lint **engine** lives in core because `new-skill` and `retro` depend on it, while only the standalone `skill-lint` CLI and CI wiring are optional add-ins.
+  - Core list = `AGENTS.md` template, `new-skill`, `retro`, safety baseline (with the lint engine underneath); safety baseline content is not yet drafted (next topic candidate).
+- **Tachyon** *(OUR INFERENCE, not verified in any implementation)*: a per-account filtered `skills/list` plus lookup by URI fits the Skills-over-MCP spec (servers may return partial listings), so a portal would just edit an account's enabled set.
+- **Spe-chan** *(OUR INFERENCE)*: Tailscale Aperture (admins add sources, grants decide visibility, users add to *Your skills*) already behaves like this portal; a custom portal could be minimal—just a config file of grants plus a toggle page.
+- **Creek's cautions** *(OUR INFERENCE / design guardrails)*:
+  - Catalog additions should use the *Reviewed* pattern (admin approves upstream changes before anyone receives them).
+  - Skills-over-MCP host support is still maturing, so delivery fallbacks are needed.
+  - MCP tool descriptions count against the budget, so wrappers must stay coarse-grained.
+  - For an npm fallback, restrict to a controlled repo/registry: pin versions, review at the publish step to match the *Reviewed* pattern, and treat packages as untrusted content since skills can carry scripts.
+- **Golshi's quips**: *"app store with no npm install, and the store has a bouncer"* (and on the controlled npm fallback: *"box of floppy disks with a checksum"*).
+- **Biwa's three-tier delivery table**:
+  - **Preferred**: Skills-over-MCP with portal-enabled per-account skills (central updates, *Reviewed* gate, per-account enablement, integrity digests; needs host support).
+  - **Fallback A**: npm package from a **controlled repo/registry** (versioning, reviewable source; no per-account filtering or live updates; pin versions, review at publish step, treat as untrusted content).
+  - **Fallback B**: manual copy-and-paste (works anywhere; no update path—owner must keep snapshot fresh; no gate).
+  - Total-bytes budget applies on all paths because the local lint engine checks the enabled set.
+- **Trainer's fallbacks decision**: approved the three-tier delivery fallback model (Preferred Skills-over-MCP, Fallback A controlled npm, Fallback B manual copy-paste).
+- **Rudolf's wording point**: frame npm explicitly as a **fallback**, not the main mechanism (matching Trainer's *"without needing to just npm-install everything"*).
+- **DECISIONS (Trainer approved, 2026-12-11 round 5 continued)**:
+  1. **Two budgets coexist**: per-description limit (~200 chars hypothesis, lint rule) AND total description-bytes cap over the whole enabled set (core + opted-in skills). Large catalog costs nothing until enabled.
+  2. **Pack shape**: `core + opt-in`.
+  3. **One linter**: single lint engine in core (`new-skill` and `retro` depend on it); standalone `skill-lint` CLI and CI wiring are optional add-ins.
+  4. **Core contents**: `AGENTS.md` template, `new-skill`, `retro`, safety baseline (with the lint engine underneath); safety baseline content still undrafted (next topic candidate).
+  5. **Distribution split**: developers get the core repo; opt-in Skills-over-MCP catalog is maintained by an admin outside the core repo (supersedes earlier non-dev/dev fork for dev scope).
+  6. **Opt-in meaning**: admin-provided additional skills/resources (plugin/skills marketplace feel without `npm install`-ing everything), enabled per account via a simple web portal over MCP.
+  7. **Delivery tiers**: Preferred = Skills-over-MCP + portal; Fallback A = npm package from controlled repo/registry (pinned, publish-reviewed, treated as untrusted); Fallback B = manual copy-and-paste. Total-bytes budget applies across all tiers via local lint check on the enabled set.
