@@ -16,10 +16,11 @@
 ## Chapter outline (ordered by the steps of building, not by feature)
 
 ### 1. Start with AGENTS.md
-The baseline always-loaded context: it states what the repo is for and its non-obvious gotchas, favoring goals and reasons over prescriptive rules. Keep it short and lightweight: say what the repo is for, then spend tokens on gotchas that can't be seen by reading the repo. Avoid the obvious, and use progressive disclosure (point to skills or files instead of inlining). For rules you do keep, say when they apply and why. Beware conflicting instructions across layers (for example, a system prompt saying "leave documentation as appropriate" vs a skill saying "DO NOT add comments"). Symlink tool-specific files to it. In the developer pack, the prose safety baseline ships inside the core `AGENTS.md` template (see *Minimal default pack*).
+The baseline always-loaded context: it states what the repo is for and its non-obvious gotchas, favoring goals and reasons over prescriptive rules. Keep it short and lightweight: say what the repo is for, then spend tokens on gotchas that can't be seen by reading the repo. Avoid the obvious, and use progressive disclosure (point to skills or files instead of inlining). For rules you do keep, say when they apply and why. Beware conflicting instructions across layers (for example, a system prompt saying "leave documentation as appropriate" vs a skill saying "DO NOT add comments"). Symlink tool-specific files to it. In the developer pack, the prose safety baseline ships inside the core `AGENTS.md` template (see *Minimal default pack*)—a deliberate, reasoned exception to keeping `AGENTS.md` free of prescriptive rules *(reconciliation judgment call delegated by Trainer, 2026-12-14 — revisable)* because it enforces hard boundaries and approvals (every rule must carry its reason, baseline bytes count toward the always-loaded budget, and rule count remains **OPEN**).
 **Decision log**
 - Options: per-tool instruction files vs single AGENTS.md + shims. Chose: single source + shims (tool-agnostic).
 - Rules vs judgment: prefer goal+reason over prescriptive rules; remove outdated rules.
+- Safety baseline in `AGENTS.md` vs lightweight rule *(judgment call delegated by Trainer, 2026-12-14 — revisable)*: shipping ten always-loaded baseline rules in the core `AGENTS.md` template is a deliberate, reasoned exception to "prefer judgment over rules" because it enforces boundaries and approvals (Anthropic's *Unhobbling* guidance says to keep required approvals and hard limits as backstops, and to say when rules apply and why). Guardrails: every baseline rule must carry its reason; baseline bytes count toward the always-loaded budget; rule count remains **OPEN** (may be trimmed). *Considered alternative (not chosen)*: a short `AGENTS.md` pointing to a separate safety-baseline file—rejected because a referenced file may not be loaded when needed.
 
 ### 2. Add your first skill
 A skill is a directory with SKILL.md (YAML frontmatter name + description) plus optional references/scripts. The description is the routing table: treat it as the thing to test (trigger precision/recall).
@@ -68,7 +69,7 @@ Harnesses grow from real work—at root, the crystallization principle (*"anythi
   - **Small targeted diffs** rather than full rewrites (easier to review and cannot quietly drop an existing warning).
   - **"Do not save" list**: environment-specific failures (e.g., missing binaries or credentials), negative claims (`"X doesn't work"`), transient errors resolved in-session, one-off task narratives, and unresolved failures written up as methods.
   - **Signal priority**: user corrections are the strongest signal; also update loaded skills that turned out wrong or incomplete.
-  - **Budget check**: any proposal that adds description bytes must replace or prune something (see Chapter 2).
+  - **Budget check**: a proposal must respect the per-description limit (~200 chars hypothesis, lint rule) and keep the total **enabled-set** description bytes within the cap (exact byte number = **OPEN**); a proposal that would exceed the cap must replace or prune something (see Chapter 2).
 - **Landing zone**: improvements land in the **personal** layer first; promoting to a shared/team library is a separate reviewed step (cf. Tailscale Aperture's *Reviewed* mode in Chapter 7).
 
 > **Sidebar — Case study: Hermes Agent's learning loop**
@@ -109,7 +110,7 @@ Yesterday's best practices are today's anti-patterns. Because retros and crystal
   | Repeated user corrections | **`AGENTS.md` gotcha** | Always-loaded constraint |
   | Skill never fires, or fires and gets corrected | **Prune proposal** | Feeds Chapter 6 pruning |
 - **Sidecar judge & authority**: an out-of-band sidecar judge applies Biwa's rule (*"is this step's value in execution or in judgment?"*) and drafts the artifact using the scaffold script and linter. Output is a branch/PR on the harness repo—the observer **never** touches the live harness.
-- **Proposals & gates**: ship with evidence (session refs, lint results); cap volume (e.g., a few per week) to avoid reviewer fatigue/rubber-stamping; enforce the description-budget check as a **hard gate** (any proposal adding description bytes beyond budget must replace or prune something).
+- **Proposals & gates**: ship with evidence (session refs, lint results); cap volume (e.g., a few per week) to avoid reviewer fatigue/rubber-stamping; enforce the two-budget description check as a **hard gate** (proposals must respect the per-description limit [~200 chars hypothesis, lint rule] and keep total **enabled-set** description bytes within the cap [exact number = **OPEN**]; a proposal that would exceed the cap must replace or prune something).
 - **Trigger-test idea**: draft skill trigger tests from real transcripts (prompts preceding the repeated sequence become should-fire examples).
 - **Still open (deferred)**: cadence, candidate types in v1, exact log ownership decision.
 
@@ -118,13 +119,13 @@ Yesterday's best practices are today's anti-patterns. Because retros and crystal
 - **Input**: tiered (progressive bookkeeping primary when enabled, transcript fallback when off or missing verbatim corrections) vs transcript-only vs bookkeeping-only. Chose: tiered (Tachyon's recommendation, Trainer deferred).
 - **Authority**: staged proposal (Tier 1 plan-and-approve for small changes; Tier 2 worktree + PR for larger changes or locked-down environments) vs direct patching with git as undo. Chose: staged proposal only (hard invariant: never write directly to the live harness).
 - **Observer**: sidecar observer design (detect/judge/gate over JSONL breadcrumbs) **PARKED** as a future project; progressive bookkeeping fills the near-term gap.
-- **Risk**: harness teaching itself bad habits and skill sprawl -> patch-first preference order, do-not-save list, description-budget check, and human approval gate.
+- **Risk**: harness teaching itself bad habits and skill sprawl -> patch-first preference order, do-not-save list, two-budget description check, and human approval gate.
 
 ### 6. Prune: structure expires
 Each model has a "goldilocks zone" of structure, and that zone shifts as models improve—rules that patched an earlier model's gap become drag on a stronger model.
 - **Candidates for pruning**: verification rituals, redundant review steps, reasoning scaffolds, fixed process guidance, narrow single-purpose tools, mandatory delegation / fixed sub-agent roles, boosters (`IMPORTANT`/`MUST`/`CRITICAL`), undersized token/time budgets, and outdated rules.
 - **How a pruning pass works**: periodically ask of each rule or skill, *"What gap does this patch, and does the current model still have it?"* Measure before and after with evals (both score and cost). Tools like Anthropic's `/doctor prompt-audit` and `/claude-api harness-audit` illustrate the pattern, though our process stays tool-agnostic.
-- **Layered instruction conflicts**: add a precedence rule and conflict lint across layers (org library skills vs team vs personal vs `AGENTS.md`), because conflicting instructions force the model to waste reasoning tokens resolving them.
+- **Layered instruction conflicts**: add a precedence rule and conflict lint across layers (org library skills vs team vs personal vs `AGENTS.md`), implemented as a rule set within that same single shared lint engine (not a separate tool), because conflicting instructions force the model to waste reasoning tokens resolving them.
 - **Mixed-model caveat**: this guidance is model-specific; a distributed harness serving mixed models may need to keep structure that weaker models still need.
 
 > **Evidence block (stated facts from sources)**
@@ -143,9 +144,15 @@ Each model has a "goldilocks zone" of structure, and that zone shifts as models 
 - Personal harness: skills + scripts in a repo. Simple, offline, testable. Still best for personal development and growth.
 - Distributed / centrally administered harness: Skills-over-MCP is a best practice. Benefits: central distribution with no per-machine drift, server-side authz (different teams see different skills), integrity via SHA-256 manifests, large catalogs via partial listing + search-then-fetch.
 - Caveats: host support still being implemented; context savings come from catalog policy (what you list), not from MCP itself; MCP tool descriptions also cost context, so wrappers should be few and coarse-grained; scripts inside remote skills are the weak spot (spec treats skill content as untrusted; host-side execution needs per-skill approval).
-- Recommended pattern: scripts remain the source of truth (tested locally, runnable in CI); an MCP tool is a thin wrapper over the script for the distributed case; the skill says when/how to use the tool.
+- Recommended pattern: skills carry the *when/how*; the script remains the source of truth (tested locally, runnable in CI); an MCP tool is a thin wrapper over the script for the distributed case (same logic, two exposures).
 - Keep the git repo as source of truth; MCP is a publish target. Clients lacking the extension see ordinary resources.
 - **Developer-pack distribution split (DECIDED, 2026-12-11)**: for the developer-scoped pack, both paths sit side by side—developers get the **core** harness via git repo, while **opt-in** extras live in an admin-maintained Skills-over-MCP catalog outside the core repo (with controlled-npm and manual copy-paste fallbacks; see *Minimal default pack*).
+- **How opt-in catalog skills do deterministic work**:
+  - Work on **shared/org resources** fits a **server-side MCP tool** (thin wrapper over the script).
+  - Work on the **user's local working tree** needs a **local script** (or a **local MCP server**), since a server-side MCP tool cannot see the user's local filesystem unless passed arguments.
+  - **Scripts bundled in remote skills**: the MCP spec treats skill content as untrusted, and host-side execution requires explicit per-skill approval.
+  - **Fallback tiers (controlled npm / manual copy-paste)**: scripts run locally *(OUR INFERENCE: because these fallback tiers deliver local files rather than remote MCP tool endpoints; treat npm packages as untrusted content per Fallback A guardrails)*.
+  - Interface conventions and which scripts qualify for MCP wrapping remain **OPEN** (see Open items).
 
 > **Sidebar — Case study: Tailscale Aperture** (`https://tailscale.com/docs/aperture/skills`, last validated Nov 10, 2026)
 >
@@ -170,10 +177,10 @@ Each model has a "goldilocks zone" of structure, and that zone shifts as models 
 Sources: https://modelcontextprotocol.io/extensions/skills/overview ; https://modelcontextprotocol.io/seps/2640-skills-extension (SEP-2640, Final, merged 2026-09-13); https://claude.com/resources/articles/skills-over-mcp-tasks-and-more (public beta, Nov 2026); https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/delivering-agent-skills-over-mcp/4562722 ; https://tailscale.com/docs/aperture/skills
 
 ### 8. Keep it healthy
-Lint skills in CI, catch rot (renamed commands, dead references) through lint and the retro/prune review, and keep secrets out of the harness. Usage telemetry on which skills fire is **optional and deferred** (not in v1; it would come with the parked automated observer). *(Note on lint overlap: Chapter 4's `new-skill`, Chapter 5's `retro`, and Chapter 8's standalone `skill-lint` CLI / CI check share **one lint engine** with multiple entry points; the engine itself lives in core, while the standalone `skill-lint` CLI and CI wiring are optional add-ins.)*
+Lint is performed by the single shared lint engine (which lives in core and is run by `new-skill` at creation in Chapter 4 and by `retro` in Chapter 5; standalone `skill-lint` CLI and CI wiring are **optional add-ins**). Use lint and the retro/prune review to catch rot (renamed commands, dead references), and keep secrets out of the harness. Usage telemetry on which skills fire is **optional and deferred** (not in v1; it would come with the parked automated observer).
 
 ### Minimal default pack (DRAFT, developer-scoped)
-> *Status: **PARTIALLY DECIDED** (2026-12-11, round 5 continued) — pack shape (`core + opt-in`), core list, shared lint engine, and three-tier delivery fallbacks are **DECIDED**; safety baseline content and which opt-in skills ship first remain **DRAFT / OPEN**.*
+> *Status: **PARTIALLY DECIDED** (2026-12-14, round 7 clean-up; drafted in rounds 5–6) — pack shape (`core + opt-in`), core list, shared lint engine, and three-tier delivery fallbacks are **DECIDED**; the safety baseline is **drafted (v0, unreviewed)** with enforcement layer, independent review, rule count, and baseline bytes still **OPEN**; which opt-in skills ship first and the exact enabled-set bytes cap also remain **OPEN**.*
 
 - **Framing**: *"What would you be embarrassed to ship without?"*
 - **Pack shape (DECIDED)**: **core + opt-in**. Developers get the **core** git repo; the **opt-in** catalog is maintained by an **admin outside the core repo**.
@@ -233,13 +240,13 @@ Lint skills in CI, catch rot (renamed commands, dead references) through lint an
 - **Decision for v1**: the baseline ships as prose in `AGENTS.md`; the mechanical enforcement layer is **OPEN**. Also **OPEN**: whether ten rules is the right size (a shorter list is possible) and independent review of the baseline.
 
 ## Open items for the write-up
-- Audience **RESOLVED**: **Developers** (decided by Trainer, 2026-12-11; mixed roles parked in *Future scope*). Still open: confirm triggering pain point (inconsistent output, onboarding, skill sprawl, etc.).
+- ~~Audience~~ **RESOLVED**: **Developers** (decided by Trainer, 2026-12-11; mixed roles parked in *Future scope*). Still **OPEN**: confirm triggering pain point (inconsistent output, onboarding, skill sprawl, etc.).
 - ~~Core vs opt-in packs split~~ **RESOLVED**: **core + opt-in** (developers get the core repo; opt-in extras live in an admin-maintained catalog outside the core repo, delivered via Skills-over-MCP with controlled-npm and manual copy-paste fallbacks).
 - ~~Minimal default pack core contents (keep/cut)~~ **RESOLVED**: core = `AGENTS.md` template, `new-skill`, `retro`, and safety baseline (with the shared lint engine underneath).
 - ~~Lint tool shape (baseline vs standalone add-in)~~ **RESOLVED**: single lint engine in core (`new-skill` and `retro` depend on it); standalone `skill-lint` CLI and CI wiring are optional add-ins.
 - ~~Budget shape (per-description vs total bytes)~~ **RESOLVED**: two budgets coexist — per-description limit (~200 chars hypothesis, lint rule) AND total description-bytes cap over the whole enabled set.
 - **Mechanical enforcement layer for the safety baseline** (pre-execution hook that denies/escalates risky actions and fails closed; **OPEN**).
-- **Independent review of the safety baseline** (DRAFT v0 adapted from OWASP has not yet been independently reviewed by the author; **OPEN**).
+- **Independent review of the safety baseline** (DRAFT v0 adapted from OWASP has not yet been independently reviewed by the author / Trainer; **OPEN**).
 - **Safety baseline rule count/size** (whether 10 rules is the right size or a shorter list is better; **OPEN**).
 - **Safety baseline bytes vs. broader context budget** (always-loaded baseline bytes in `AGENTS.md` count toward the always-loaded budget; compare alongside the description-bytes budget; **OPEN**).
 - **Exact bytes-budget number** for total description bytes across the enabled set (**OPEN**; also test the ~200 chars per-description hypothesis).
@@ -247,17 +254,20 @@ Lint skills in CI, catch rot (renamed commands, dead references) through lint an
 - **Portal minimum requirements** for per-account Skills-over-MCP enablement (**OPEN**).
 - **Who reviews catalog additions** under the *Reviewed* gate (**OPEN**).
 - **Fallback npm controlled-repo setup details** (**OPEN**).
-- Worked example / sample repo layout.
-- How to test trigger precision/recall.
-- Retro proposal size threshold between Tier 1 (plan-and-approve) vs Tier 2 (worktree/PR), and confirm Biwa's selection rule.
-- How the agent decides when to **offer** a retro (what counts as "a bunch of hard tasks or corrections").
-- Retro skill format and where it lives.
-- How promotion from personal to shared/team layer works.
-- Whether to measure retro proposal acceptance rate.
-- Pruning pass design and cadence.
-- Usage telemetry for pruning (deferred with automated observer).
-- Precedence and conflict-lint rule across layered skills.
-- Model-specific caveat for mixed-model distributions.
+- **How a script becomes an MCP tool wrapper** (interface conventions, which scripts qualify — shared/org resources vs local working tree; **OPEN**).
+- **Update/versioning story for distributed harness across teams** (delivery tiers decided; operational details above remain **OPEN**).
+- **Worked example / sample repo layout** (**OPEN**).
+- **How to test trigger precision/recall** of skill descriptions, and whether evidence on tool descriptions and system prompts transfers to skill descriptions (**OPEN**).
+- **Retro proposal size threshold** between Tier 1 (plan-and-approve) vs Tier 2 (worktree/PR), and confirm Biwa's selection rule (**OPEN**).
+- **How the agent decides when to offer a retro** (what counts as "a bunch of hard tasks or corrections"; **OPEN**).
+- **Retro skill format and where it lives** (**OPEN**).
+- **How promotion from personal to shared/team layer works** (**OPEN**).
+- **Whether to measure retro proposal acceptance rate** (**OPEN**).
+- **Pruning pass design, cadence, eval thresholds, and who triggers a pruning pass** (**OPEN**).
+- **Usage telemetry for pruning** (e.g., unused-for-N-days checks — deferred with automated observer; **OPEN**).
+- **Precedence and conflict-lint rule across layered instructions** (org library skills vs team vs personal vs `AGENTS.md`, as a rule set within the shared lint engine; **OPEN**).
+- **Mixed-model distribution caveat** (how to handle structure weaker models still need when serving mixed models; **OPEN**).
+- **[PARKED / DEFERRED — future project]** Automated observer design and log details (JSONL breadcrumb schema, log ownership, repeat-detection rules, candidate types, judge-and-draft step, proposal format & human gate, cadence/triggering, authority boundaries, privacy/redaction, and "report problems" tool integration).
 
 ## Future scope: mixed roles (parked)
 Trainer first answered "mixed roles" for the intended audience; the team explored what that would change, then scoped back to **developers** for now to focus on the code side. Below are the parked ideas from that exploration *(our inferences, not from sources)*:
@@ -266,7 +276,7 @@ Trainer first answered "mixed roles" for the intended audience; the team explore
 - **Role-filtered catalogs** (discover wide, add narrow — cf. Tailscale Aperture in Chapter 7); context budget matters even more in mixed libraries.
 - **Admin-side lint** on the shared library rather than per-person CI.
 - **Plain-language retro proposals** for non-technical users (explaining what would change in plain words).
-- **Safety baseline** would be even more important in the core.
+- **Safety baseline**: already in the core for developers; for mixed roles it would matter even more and need plain-language wording.
 - **Open fork (reconciled for dev scope, 2026-12-11)**: the earlier `'non-devs get chat/MCP, devs get repo'` fork is superseded for the developer scope—developers get *both* (the repo-based core + an admin-run Skills-over-MCP catalog for opt-in extras). The chat-UI / server-side-execution exposure for non-developers remains parked here as future scope.
 - **Unanswered questions**: where non-developers work (terminal/IDE vs chat UI); who maintains shared packs (one admin vs per-role leads).
 
