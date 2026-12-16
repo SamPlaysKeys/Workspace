@@ -12,6 +12,7 @@ This workspace enforces strict alignment and controlled execution. Do not run of
 - **Alignment Checks (Checkpoints):** Before executing destructive bash commands, modifying more than 2 files, or making architectural decisions, you MUST present a brief plan and ask: *"Does this match what you had in mind?"* Wait for explicit approval before proceeding.
 - **No Unprompted Sweeps:** Fix *only* what was requested. If you notice unrelated tech debt, typos, or other bugs while working, surface them in chat for later. Do not include them in your current edits.
 - **Progressive Bookkeeping:** Update state files (`BACKLOG.md`, `context.md`, etc.) as progress happens, not just at the end of a session.
+- **Push Window (30 minutes):** Push completed, committed work to `origin` within 30 minutes, unless the user says otherwise in the session. Do not leave finished work sitting local-only.
 - **Isolation:** Stay within this project unless cross-repo work is explicitly requested. Do not modify external projects.
 - **Append, Don't Replace:** State and log files should accumulate entries to preserve history.
 - **Documentation vs. Artifacts Placement:** Store human-readable reference material (guides, troubleshooting, architecture notes) in `docs/`. Store reusable assets, automation templates, scripts, manifests, and re-executable AI execution plans/templates in `artifacts/` (e.g., `artifacts/<system>/` or `artifacts/templates/`).
