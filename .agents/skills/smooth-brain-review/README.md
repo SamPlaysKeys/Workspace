@@ -2,7 +2,7 @@
 
 A manual-only, read-only "fresh eyes" code review. It convenes a congress of context-free subagents, each with a different lens. It then tries to refute their findings and reconciles what the code actually does against what we believe it does.
 
-The full procedure is in [`SKILL.md`](SKILL.md). The report template is in [`templates/review.md`](templates/review.md).
+The full procedure is in [`SKILL.md`](SKILL.md), with delegate lens charters and adjudication rules in [`references/`](references/). The report template is in [`templates/review.md`](templates/review.md).
 
 ## Usage
 - `@smooth-brain-review` followed by a target (any code by default, or a diff, branch or PR).
