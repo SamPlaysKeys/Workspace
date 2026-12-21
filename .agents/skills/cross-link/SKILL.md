@@ -10,16 +10,17 @@ Ensure no file is orphaned. Whenever a new document is graduated or created, it 
 </objective>
 
 ## Triggers
-- A new file is created in `docs/` or `library/`.
+- A new file is created in `docs/` or `artifacts/`.
 - User says "cross-link this" or "index this".
 - Automatically runs at the end of the `document` skill.
 
 ## Process
 
 1. **Identify the Target**: Determine what file was just created or moved.
-2. **Find the Index**: Locate the relevant parent index. 
+2. **Find the Index**: Locate the nearest parent `README.md` index:
    - New troubleshooting doc -> `docs/troubleshooting/README.md` (create if missing)
    - New guide -> `docs/guides/README.md` (create if missing)
+   - New artifact -> nearest `artifacts/.../README.md` (create if missing)
 3. **Update Index**: Append a link to the new file in the index's Table of Contents.
 4. **Update Related**: If the new doc heavily references another existing doc, add a "Related" link to the bottom of the older doc.
 

@@ -15,15 +15,15 @@ Provide a structured snapshot of the workspace to help the user decide what to w
 
 ## Process
 
-1. **Read Backlog State**: Read the top of `BACKLOG.md` (specifically the `> State:` line or current active task).
-2. **Read Handoff**: Look for the most recent `BACKLOG.md` (under `## Active Sessions`) or `wip/<topic>/context.md` that was updated.
+1. **Read Backlog State**: Read the `## In Progress` section of `BACKLOG.md` to see active items.
+2. **Read Handoff**: Read the newest `# Dead Drop` entry under `## Active Sessions` in `BACKLOG.md`, and check the most recently modified `wip/<topic>/context.md`.
 3. **Format Output**: Use the strict template below to present a compact snapshot. Do NOT invent tasks. 
 
 ## Template
 
 ```markdown
 ## Where Things Stand
-> [State line from BACKLOG.md, or "No active backlog state"]
+> [Summary of active items from `## In Progress` in BACKLOG.md, or "No active backlog items"]
 
 ## Recent Handoff
 [One paragraph summary of the most recent Dead Drop / Breadcrumb]
