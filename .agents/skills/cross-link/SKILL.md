@@ -1,6 +1,6 @@
 ---
 name: cross-link
-description: Finds and fixes missing index links for newly created files to prevent orphans. Auto-triggers when completing documentation.
+description: Use after creating or moving a doc, or when the user says "cross-link" or "index this". Adds the doc to its README index so no file is orphaned.
 ---
 
 # Cross-Link — Anti-Orphan Convention

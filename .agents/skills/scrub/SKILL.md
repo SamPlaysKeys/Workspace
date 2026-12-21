@@ -1,6 +1,6 @@
 ---
 name: scrub
-description: Security sanitization skill. Interactively redacts secrets, infra identifiers, and org metadata before graduating or committing files.
+description: Use when the user says "scrub", "sanitize", or "prepare for public/artifacts". Finds secrets, infra identifiers, and org or user identity in files; redacts only after approval.
 ---
 
 # Scrub — Interactive Sanitization

@@ -1,6 +1,6 @@
 ---
 name: consolidate
-description: Organizes a messy WIP/Storm Session folder into a structured Abstract and Table of Contents. Auto-triggers on "consolidate this", "organize the wip", or "create a brief".
+description: Use when the user says "consolidate", "organize this wip", or "make a brief", or a wip/<topic>/ folder passes 5 files. Writes wip/<topic>/BRIEF.md (abstract, scope, TOC).
 ---
 
 # Consolidate — WIP Organization

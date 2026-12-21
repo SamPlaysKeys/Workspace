@@ -1,6 +1,6 @@
 ---
 name: start
-description: Quick session orientation — surfaces state, recent handoffs, and suggests focus. Auto-triggers on "where were we", "what's next", or explicitly starting a session.
+description: Use when a session begins or the user says "orient me", "what's next", "where were we", or a bare "start". Summarizes BACKLOG.md and the latest handoff into 3 focus options; invents no tasks.
 ---
 
 # Start — Session Orientation

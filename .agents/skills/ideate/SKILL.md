@@ -1,6 +1,6 @@
 ---
 name: ideate
-description: Quarantined workspace for brainstorming and rapid ideation. Auto-triggers when the user says "storm session", "storm sesh", "brainstorm", or "let's ideate".
+description: Use when the user says "start a storm sesh", "storm session", "brainstorm", or "ideate". Quarantines work to wip/<topic>/ (no source or docs edits) until told to graduate.
 ---
 
 # Ideate (Storm Session)

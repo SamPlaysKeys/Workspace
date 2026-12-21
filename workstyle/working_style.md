@@ -31,13 +31,13 @@ These are defined modes of interaction. When the user uses the **Trigger** phras
 
 | Behavior | Trigger Phrases | Purpose |
 |----------|-----------------|---------|
-| **Start** | "orient me", "what's next", "start" | Orient the session based on state files. |
-| **Ideate** | "storm session", "storm sesh", "brainstorm" | Quarantined rapid ideation in `wip/`. |
-| **Consolidate**| "organize this wip", "consolidate" | Tame a messy `wip/` folder with a BRIEF. |
-| **Troubleshoot**| "troubleshoot", "debug", *[error logs]* | Investigate and fix an issue. |
-| **Smooth Brain Review** | *Manual only:* `@smooth-brain-review`, "smooth brain review of X" | Read-only fresh-eyes code review via a congress of context-free subagents. |
-| **Document** | "write this up", "document this" | Generate standardized docs/guides. |
-| **Cross-link**| "cross-link", *[after Documenting]* | Ensure new docs are linked in indexes. |
+| **Start** | "orient me", "what's next", "where were we", "start" | Orient the session based on state files. |
+| **Ideate** | "start a storm sesh", "storm session", "brainstorm", "ideate" | Quarantined rapid ideation in `wip/`. |
+| **Consolidate**| "consolidate", "organize this wip", "make a brief" | Tame a messy `wip/` folder with a BRIEF. |
+| **Troubleshoot**| "troubleshoot this", "debug", *[error / stack trace]* | Investigate and fix an issue. |
+| **Smooth Brain Review** | *Manual only:* `@smooth-brain-review` | Read-only fresh-eyes code review via a congress of context-free subagents. |
+| **Document** | "write this up", "document this", "create a guide" | Generate standardized docs/guides. |
+| **Cross-link**| "cross-link", "index this", *[after creating/moving a doc]* | Ensure new docs are linked in indexes. |
 | **Handoff** | "drop a breadcrumb", "dead drop", "close out"| Capture state for the next session. |
 | **Scrub** | "scrub", "sanitize", "prepare for public/artifacts" | Interactively redact secrets, infra IDs, and org/user identity. |
 | **Install** | *Explicitly:* "install its behaviors" | Persist these behaviors into the target repo. |

@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Captures session state for future continuation. Auto-triggers when the user says "drop a breadcrumb", "dead drop", "close out", or asks to pause/wrap up.
+description: Use when the user says "drop a breadcrumb", "dead drop", "close out", or asks to pause or wrap up. Records state, next step, decisions, and git state in BACKLOG.md under Active Sessions.
 ---
 
 # Handoff (Dead Drop / Breadcrumb)

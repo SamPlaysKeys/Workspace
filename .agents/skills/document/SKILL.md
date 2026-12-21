@@ -1,6 +1,6 @@
 ---
 name: document
-description: Generates standardized documentation (troubleshooting, guides, architecture) with consistent frontmatter.
+description: Use when the user says "write this up", "document this", or "create a guide", or when troubleshoot hands off a resolved fix. Writes a docs/troubleshooting or docs/guides page with standard frontmatter.
 ---
 
 # Document

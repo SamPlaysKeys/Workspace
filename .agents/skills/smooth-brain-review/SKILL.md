@@ -1,13 +1,7 @@
 ---
 name: smooth-brain-review
-description: Manual-only, read-only "fresh eyes" code review. Convenes a congress of context-free subagents (multiple viewpoints), cross-examines their findings, and reconciles what the code actually does against stated intent. Invoke only via explicit `@smooth-brain-review`.
-# NOTE: `disable-model-invocation: true` hides this skill from the model's skill list,
-# so it loads ONLY when explicitly mentioned (e.g. `@smooth-brain-review`). This is
-# intentional: the skill spends a lot of tokens and must never fire on its own.
-# Remove this line if you (a) use this skill outside OpenCode, where the flag may be
-# unsupported or ignored, or (b) want natural-language triggering such as
-# "let's do a smooth brain review of x". If you remove it, keep the strict
-# "never self-invoke" guard below and the cost gate in Step 2.
+description: Manual only. Read-only fresh-eyes code review by a congress of context-free subagents, cross-examined and reconciled against stated intent. Invoke only via @smooth-brain-review.
+# Intentional: hides skill from auto-invocation due to high token cost; see README.md.
 disable-model-invocation: true
 ---
 
