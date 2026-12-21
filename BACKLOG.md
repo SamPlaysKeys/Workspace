@@ -14,6 +14,14 @@ Human-in-the-loop review and tracking of what has been done and what is in progr
 - [ ] **Storm Session: Tailscale IDP for OpenBao**: Brainstorm and research auth methods for node identity integration (`wip/tailscale-idp-openbao/`)
 - [ ] **Storm Session: OpenShift Virtualization VM Migration**: Develop tuning profiles, orchestration pathways, and decision trees for near-zero-downtime upgrades (`wip/openshift-virtualization-VM-migration/`)
 - [x] **Storm Session: RHACM/Argo Drift Management System**: Design drift detection, classification, and remediation workflows → graduated to `docs/gitops/drift-management/`
+- [ ] **Storm Session: Harness Creation**: Tool-agnostic agent harness design + process write-up for developers (core repo + admin-maintained opt-in Skills-over-MCP catalog) (`wip/harness-creation/`; canonical open-items list in `writeup.md` under "Open items for the write-up"). Next up (not started):
+  - [ ] Fix 3 inconsistencies found by the last self-check (approved by Trainer, not yet applied): (1) safety baseline rules 3, 5, 7-10 lack a "Why" while rules 1, 2, 4, 6 have one, contradicting Chapter 1's "every baseline rule carries its reason" (add reasons from the OWASP sources; mark any that are our own reading); (2) Chapter 5 line citing Chapter 6 evidence as showing "mandated structure costs more than offered structure" overstates it (evidence is mandatory delegation + planted anti-patterns); narrow the claim; (3) "Future scope: mixed roles" note contrasts admin-side lint with "per-person CI" though CI wiring is now an optional add-in for developers too. Plan: one small pass on writeup.md + a discussion.md log line, then a third commit.
+  - [ ] Trainer review of the safety baseline (DRAFT v0 adapted from OWASP, explicitly unreviewed): rule count/size (10 rules?), mechanical enforcement layer (pre-execution hook, fail closed), baseline bytes vs always-loaded budget; revisit the Chapter 1 vs baseline judgment call (delegated, revisable; alternative = short AGENTS.md pointing to a separate baseline file, considered but not chosen)
+  - [ ] Opt-in catalog / distribution details: portal minimum requirements; who reviews catalog additions (Reviewed gate); npm controlled-repo setup (Fallback A); update/versioning story; which opt-in skills ship first; how a script becomes an MCP tool wrapper
+  - [ ] Budgets: pick the total enabled-set description-bytes number; test the ~200-char per-description hypothesis; design trigger precision/recall tests (and whether tool-description evidence transfers to skill descriptions)
+  - [ ] Retro design details: Tier 1 vs Tier 2 size threshold (confirm Biwa's selection rule); when the agent offers a retro; retro skill format and location; personal -> shared promotion; acceptance-rate measurement
+  - [ ] Pruning pass design/cadence/trigger; precedence + conflict-lint rule set across layered instructions; mixed-model distribution caveat; confirm the triggering pain point (the only part of the audience question still open)
+  - [ ] Write the worked example / sample repo layout
 
 - [ ] **Homelab — public status site** (`status.samplayskeys.com`): VPS-hosted, user-facing component status; see `docs/homelab/observability/status-and-operator-dashboard.md`
 - [ ] **Homelab — operator single pane:** lab overview + links (Uptime Kuma, Komodo, dynamic management URLs); see same document
@@ -79,6 +87,8 @@ Human-in-the-loop review and tracking of what has been done and what is in progr
   - Fridge receipt launch: NFC opens receipt-scan app to eliminate drop-zone friction
   - Router/location status tags: local offline-safe status page on tap for quick service checks
   - Pi-hole temporary ad-block disable: tag triggers time-limited disable-for-30-min action with visible countdown
+- [ ] **Harness: automated observer (parked future project)** — script detects repeats, sidecar agent judges/drafts, human-gated proposal PR; design details (harness-owned JSONL with normalized templates, 3-distinct-sessions rule, candidate types, write-time redaction, budget hard gate) are captured in `wip/harness-creation/writeup.md` Chapter 5 "Future project (parked)". Parked on 2026-12-10 as too deep in the weeds for v1; revisit after the retro is working.
+- [ ] **Harness: mixed-roles scope (parked)** — non-developer audience (Tier-1-default retro, conversational skill-creator, role-filtered catalogs, plain-language proposals, chat-client MCP delivery); see `wip/harness-creation/writeup.md` "Future scope: mixed roles (parked)".
 
 ## Talks
 
@@ -86,6 +96,7 @@ Human-in-the-loop review and tracking of what has been done and what is in progr
 
 - [ ] **How to Plan Out a Homelab** — talk on requirements gathering, hardware selection, and maintainability (`docs/talks/how-to-plan-a-homelab-proposal.md`)
 - [ ] **Social Engineering Your Project To Success** — engaging stakeholders via social engineering, sales, and teaching concepts (`docs/talks/social-engineering-your-project-to-success-proposal.md`)
+- [ ] **Trust the Agent, Not the Slop** — building a harness that survives contact with code review; outline and references in `docs/harness/TalkIdea.md` (draws on the Lauren Tan talk and Anthropic's "Unhobbling agent harnesses" post); can reuse content from the harness-creation write-up.
 
 ---
 
@@ -99,8 +110,27 @@ Human-in-the-loop review and tracking of what has been done and what is in progr
 - [ ] **Integrating HashiCorp Vault + Docker with Tailscale** — secure secrets management in a homelab context; Vault deployment patterns, Docker integration, Tailscale for secure access
 - [ ] **Securing AI Workloads to Mitigate Tool-Averse Behavior** — sandboxing and guardrails that enable AI agents to act confidently; reducing hesitation through proper isolation
 - [ ] **"Scratch Pad" Workspace Concept** — write up this workspace approach as a shareable concept for others who want a collaborative AI workspace; frame it as a "scratch pad" for brainstorming, troubleshooting, and building with AI as a supporting tool
+- [ ] **Building a Harness: a process guide** — blog post/guide walking through creating a personal or distributed harness, ordered by the steps of building with a Decision log per debated choice; draft lives in `wip/harness-creation/writeup.md` (8 chapters + minimal default pack + parked mixed-roles scope).
 
 ## Active Sessions
+
+# Dead Drop — 2026-12-15
+
+**In progress:** Storm Session `wip/harness-creation/` paused (not graduated); write-up draft and discussion are current through round 7 clean-up.
+
+**Just completed:**
+- Developer-scoped harness design: layer model, two budgets, core + opt-in pack, single lint engine, three delivery tiers (Skills-over-MCP preferred; controlled npm; copy-paste).
+- Retro design (offered/user-triggered, bookkeeping-then-transcript input, never edits live harness: plan-and-approve or worktree+PR).
+- Automated observer parked; case studies (Tailscale Aperture, Hermes Agent); OWASP-based safety baseline v0 (unreviewed).
+- Rounds 5-7 clean-up pass; all pushed.
+
+**Next step:** Apply the 3 pending small fixes (listed in In Progress), then Trainer reviews the safety baseline, then pick from the grouped open items.
+
+**Key decision:** Scope = developers only; pack = core (AGENTS.md template, new-skill, retro, safety baseline + shared lint engine) + admin-maintained opt-in catalog outside the core repo; retro stages proposals only, never direct edits; Chapter 1 vs safety baseline tension resolved as a deliberate, revisable exception (delegated judgment call).
+
+**Git state:** 1b02b43 — wip: harness-creation clean-up pass (resolve inconsistencies from rounds 5-6); pushed to origin/main. BACKLOG.md and wip/harness-creation/context.md edits from this dead drop are uncommitted.
+
+**Open threads:** the 3 pending fixes; unreviewed safety baseline; remaining open items listed canonically in writeup.md "Open items for the write-up" (about 20 items).
 
 # Dead Drop — 2026-10-08
 
