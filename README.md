@@ -46,8 +46,11 @@ This workspace enforces strict alignment and controlled execution through dedica
 | **Ideate** | Quarantined rapid ideation in `wip/`. |
 | **Consolidate**| Tame a messy `wip/` folder with a BRIEF. |
 | **Troubleshoot**| Phased investigation and fix for technical issues. |
+| **Smooth Brain Review** | Manual-only (`@smooth-brain-review`), read-only congress of context-free subagents. |
 | **Document** | Graduate findings into standardized docs/guides. |
+| **Cross-link** | Link newly created/moved docs in their `README.md` index so nothing is orphaned. |
 | **Handoff** | Capture session state for the next session. |
+| **Scrub** | Interactively scan and redact secrets, infra IDs, and org/user identity. |
 
 ### Loading the Working Style
 
