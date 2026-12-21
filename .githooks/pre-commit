@@ -8,4 +8,8 @@ if command -v betterleaks >/dev/null 2>&1; then
     (set -o pipefail; git diff --cached --no-ext-diff --no-textconv --no-color --src-prefix=a/ --dst-prefix=b/ | betterleaks stdin --git-diff --redact) || exit 1
 fi
 
-python3 .github/scripts/guides_frontmatter.py --staged
+python3 .github/scripts/guides_frontmatter.py --staged || exit 1
+
+if git diff --cached --name-only --diff-filter=ACM | grep -q '^\.agents/skills/'; then
+    python3 .github/scripts/check_skills.py || exit 1
+fi
