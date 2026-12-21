@@ -15,9 +15,8 @@ Provide a structured snapshot of the workspace to help the user decide what to w
 
 ## Process
 
-1. **Read Backlog State**: Read the `## In Progress` section of `BACKLOG.md` to see active items.
-2. **Read Handoff**: Read the newest `# Dead Drop` entry under `## Active Sessions` in `BACKLOG.md`, and check the most recently modified `wip/<topic>/context.md`.
-3. **Format Output**: Use the strict template below to present a compact snapshot. Do NOT invent tasks. 
+1. **Gather State**: Run `scripts/orient.sh` (read-only) to print `BACKLOG.md` `## In Progress`, the newest `# Dead Drop` under `## Active Sessions`, and the most recently modified `wip/<topic>/context.md`. Read that `context.md` if relevant.
+2. **Format Output**: Use the strict template below to present a compact snapshot. Do NOT invent tasks. 
 
 ## Template
 

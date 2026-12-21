@@ -15,15 +15,12 @@ Create consistent, frontmatter-rich documentation. This skill is often called at
 
 ## Process
 
-1. Determine the `type` of output requested (`Troubleshooting`, `Guide`, `Reference`, `Design`, `ADR`, or `Index` — must match `VALID_TYPES` in `.github/scripts/guides_frontmatter.py`) vs. Reusable Artifact / Plan Template.
-2. Extract the relevant context from the conversation history, **especially the primary external reference URL**.
-3. Ensure frontmatter includes all required keys (`type`, `status`, `system`, `category`, `title`, `tags`, `date`, `related_to`, `references`) using the template files below.
-4. Save to the appropriate directory:
-   - Remediation doc -> `docs/troubleshooting/<system>/<issue-name>.md` (template: [`templates/troubleshooting.md`](templates/troubleshooting.md))
-   - Setup/prevention guide -> `docs/guides/<system>/<topic>.md` (template: [`templates/guide.md`](templates/guide.md))
-   - Reusable automation templates, scripts, manifests, and AI execution plan templates -> `artifacts/<system>/` or `artifacts/templates/`
+1. Determine the output target: `troubleshooting` or `guide` (valid `type` values in `.github/scripts/guides_frontmatter.py`: `Guide`, `Reference`, `Troubleshooting`, `Design`, `ADR`, `Index`) vs. reusable artifact under `artifacts/<system>/`.
+2. For `docs/troubleshooting/` or `docs/guides/`, run `scripts/new-doc.py --type troubleshooting|guide --system <system> --title "<title>"` to generate the frontmatter-complete skeleton from `templates/`.
+3. Fill in the sections from conversation history, **including the primary external reference URL** (less is more: prefer one authoritative source).
+4. Hand off to `cross-link` so the new doc is indexed in its parent `README.md`.
 
 ## Templates
 
-- **Troubleshooting (Remediation)** (`docs/troubleshooting/<system>/<issue-name>.md`): see [`templates/troubleshooting.md`](templates/troubleshooting.md). Use when documenting a specific error, bug, or failure and how to fix it.
-- **Guide (Prevention / Setup)** (`docs/guides/<system>/<topic>.md`): see [`templates/guide.md`](templates/guide.md). Use when documenting how to set something up correctly or avoid an issue entirely.
+- **Troubleshooting** (`docs/troubleshooting/<system>/<issue>.md`): [`templates/troubleshooting.md`](templates/troubleshooting.md)
+- **Guide** (`docs/guides/<system>/<topic>.md`): [`templates/guide.md`](templates/guide.md)

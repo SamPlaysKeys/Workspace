@@ -20,34 +20,8 @@ All scratchpad work, drafts, and code experiments MUST be written to `wip/<topic
 
 ## Process
 
-1. **Identify Topic**: If the user hasn't provided a topic name, ask for a short hyphenated name (e.g., `api-gateway-design`).
-2. **Scaffold Directory**: Create `wip/<topic>/context.md`, `wip/<topic>/discussion.md`, and `wip/<topic>/scratch/`. Scaffolding a requested storm session is an explicit exemption from the `>2-files` alignment checkpoint because the user requested it.
-3. **Acknowledge Quarantine**: Inform the user that the Storm Session is active and all work is safely quarantined to the `wip/` directory.
-4. **Iterate**: Work with the user, capturing ongoing state in `context.md` and conversational/draft notes in `discussion.md`.
-5. **Graduate**: When the user says the idea is ready, ask where they want the artifacts moved (e.g., into source code, `artifacts/`, or to the `document` skill for a formal write-up). Ask for explicit confirmation before deleting or cleaning up the `wip/<topic>/` folder.
-
-## Templates
-
-### 1. context.md
-**Path**: `wip/<topic>/context.md`
-**Usage**: Update this progressively as major decisions are made. It should allow a resumed session to know exactly where the idea stands.
-
-```markdown
-# Context: [Topic Name]
-
-**Goal**: [What are we trying to figure out or create?]
-**Current State**: [Where did we land? What's been decided?]
-**Open Questions**: [What still needs to be resolved?]
-**Key Constraints**: [Anything that limits options]
-```
-
-### 2. discussion.md
-**Path**: `wip/<topic>/discussion.md`
-**Usage**: A running, append-only log of ideas, proposals, and exchanges.
-
-```markdown
-# Running Discussion
-
-## [YYYY-MM-DD HH:MM]
-[Brief note on the latest idea, sketch, or proposal explored]
-```
+1. **Identify Topic**: If the user hasn't provided a topic name, ask for a short kebab-case name (e.g., `api-gateway-design`).
+2. **Scaffold Directory**: Run `scripts/new-storm.sh <kebab-topic>` to create `wip/<topic>/context.md`, `discussion.md`, and `scratch/` from `templates/`. Scaffolding a requested storm session is an explicit exemption from the `>2-files` alignment checkpoint because the user requested it.
+3. **Acknowledge Quarantine**: Inform the user that the Storm Session is active and all work is safely quarantined to `wip/<topic>/`.
+4. **Iterate**: Capture ongoing state in `context.md` (Goal, Current State, Open Questions, Constraints) and append dated entries to `discussion.md`.
+5. **Graduate**: When ready, ask where to move the artifacts (source code, `artifacts/`, or `document` skill). Ask for explicit confirmation before deleting or cleaning up `wip/<topic>/`.

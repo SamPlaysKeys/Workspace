@@ -20,8 +20,8 @@ Scan and interactively redact sensitive data (secrets, infrastructure identifier
 
 ## Process
 1. **Scope**: Identify requested targets (`secrets`, `infra`, `ident`, or all 3).
-2. **Scan**: Inspect target file(s) and collect matches with line numbers.
+2. **Scan**: Run `scripts/scrub_scan.py <path...> [--targets secrets,infra,ident] [--ident-terms FILE]` (read-only, masks matches). **Script output is a floor, not proof** — manually inspect context for org-specific names, internal hostnames, or credentials regexes miss.
 3. **Propose**: Output a remediation table:
    | Line | Target | Detected (Masked) | Proposed Replacement | Reason |
 4. **Alignment Check**: Ask: *"Does this match what you had in mind, or would you like to adjust any replacements?"*
-5. **Apply & Verify**: After explicit approval, apply replacements and verify file syntax.
+5. **Apply & Verify**: After explicit approval, apply replacements and verify file syntax. Never edit without confirmation and never run `git add` or `git commit` on unscrubbed data.

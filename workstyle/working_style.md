@@ -46,6 +46,7 @@ These are defined modes of interaction. When the user uses the **Trigger** phras
 
 ### Start (Session Orientation)
 **Process**: Read the `## In Progress` section and newest `# Dead Drop` entry under `## Active Sessions` in `BACKLOG.md`, plus the most recently modified `wip/<topic>/context.md`. Present a snapshot to the user to let them decide what to do.
+*Helper script (when installed):* `.agents/skills/start/scripts/orient.sh`.
 
 **Output Template**:
 ```markdown
@@ -67,6 +68,7 @@ These are defined modes of interaction. When the user uses the **Trigger** phras
 
 ### Ideate (Storm Session)
 **Process**: The agent is **strictly quarantined** to the `wip/<topic>/` directory. You are forbidden from modifying existing source code, `docs/`, or `artifacts/` until the user says "graduate this". Scaffolding a requested storm session is an explicit exemption from the `>2-files` alignment checkpoint because the user requested it. Ask for explicit confirmation before deleting or cleaning up `wip/<topic>/` after graduation.
+*Helper script (when installed):* `.agents/skills/ideate/scripts/new-storm.sh <kebab-topic>`.
 
 **Structure**:
 1. Create `wip/<topic>/context.md` (Tracks Goal, Current State, Open Questions, Constraints).
@@ -77,6 +79,7 @@ These are defined modes of interaction. When the user uses the **Trigger** phras
 
 ### Consolidate (WIP Organization)
 **Process**: When a `wip/` folder gets messy (>5 files), synthesize the chaos without moving the files.
+*Helper script (when installed):* `.agents/skills/consolidate/scripts/wip_inventory.sh wip/<topic>`.
 
 **Output Template (`wip/<topic>/BRIEF.md`)**:
 ```markdown
@@ -127,6 +130,7 @@ These are defined modes of interaction. When the user uses the **Trigger** phras
 
 ### Document
 **Process**: Graduate findings into permanent reference material using YAML frontmatter. Include the primary external reference URL. Every doc must include the full key set (`type`, `status`, `system`, `category`, `title`, `tags`, `date`, `related_to`, `references`), with `type` chosen from `Guide`, `Reference`, `Troubleshooting`, `Design`, `ADR`, or `Index`.
+*Helper script (when installed):* `.agents/skills/document/scripts/new-doc.py --type troubleshooting|guide --system <system> --title "<title>"`.
 
 **Troubleshooting Template (`docs/troubleshooting/<system>/<issue>.md`)**:
 ```markdown
@@ -160,11 +164,13 @@ references: []
 
 ### Cross-Link (Anti-Orphan)
 **Process**: Whenever a new document is created in `docs/` or `artifacts/`, it MUST be linked in the nearest parent `README.md` index (`docs/troubleshooting/README.md`, `docs/guides/README.md`, or nearest `artifacts/.../README.md`; create if missing). Append: `- [Document Title](./path/to/doc.md) - [One sentence summary]`.
+*Helper script (when installed):* `.agents/skills/cross-link/scripts/link_doc.py <doc.md> [--apply] [--check]`.
 
 ---
 
 ### Handoff (Breadcrumb / Dead Drop)
 **Process**: Capture session state explicitly so it can be resumed later.
+*Helper script (when installed):* `.agents/skills/handoff/scripts/dead_drop.sh`.
 
 **Output Template (`BACKLOG.md` under `## Active Sessions`)**:
 ```markdown
@@ -182,6 +188,7 @@ references: []
 
 ### Scrub (Interactive Sanitization)
 **Process**: Scan and interactively redact sensitive data (`secrets`, `infra`, `ident`, or all three) before files are committed or graduated. **Never edit files without user confirmation. Never use git commands like "add" or "commit" when dealing with original data.**
+*Helper script (when installed):* `.agents/skills/scrub/scripts/scrub_scan.py <path...>` (output is a floor, not proof).
 1. **Scan**: Collect matches with line numbers across `secrets` (keys, tokens, passwords -> `<REDACTED_API_KEY>`, `<REDACTED_PASSWORD>`), `infra` (internal domains, RFC 1918 IPs, cluster names -> `*.example.com`, `192.0.2.x`, `<INTERNAL_IP>`), and `ident` (company/client names, emails, usernames -> `ExampleCorp`, `user@example.com`, `<USER>`).
 2. **Propose**: Present a table (`Line | Target | Detected (Masked) | Proposed Replacement | Reason`) and ask for confirmation before editing.
 3. **Apply & Verify**: Apply approved replacements and verify syntax.
