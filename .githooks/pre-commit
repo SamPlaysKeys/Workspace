@@ -5,7 +5,7 @@
 # so the global betterleaks scan is chained here.
 
 if command -v betterleaks >/dev/null 2>&1; then
-    betterleaks git --pre-commit --staged -v || exit 1
+    (set -o pipefail; git diff --cached --no-ext-diff --no-textconv --no-color --src-prefix=a/ --dst-prefix=b/ | betterleaks stdin --git-diff --redact) || exit 1
 fi
 
 python3 .github/scripts/guides_frontmatter.py --staged
