@@ -19,10 +19,12 @@ Read and follow `AGENTS.md` for full workspace conventions.
 
 Specific workflows are handled by dedicated skills in `.agents/skills/`. The agent will auto-load them based on these triggers:
 
-- **Ideate** (Trigger: "storm session", "brainstorm") — Quarantines work to `wip/`.
-- **Troubleshoot** (Trigger: "troubleshoot", error logs) — Structured debugging.
-- **Document** (Trigger: "write this up") — Generates standardized docs.
-- **Handoff** (Trigger: "drop a breadcrumb", "close out") — Captures session state.
-- **Start** (Trigger: "what's next", "orient me") — Surfaces backlog and recent handoffs.
-- **Consolidate** (Trigger: "organize this wip") — Generates a BRIEF inside a messy `wip/` folder.
-- **Cross-link** (Trigger: auto on document creation) — Prevents orphaned files.
+- **Ideate** (Trigger: "start a storm sesh", "storm session", "brainstorm") — Quarantines work to `wip/`.
+- **Troubleshoot** (Trigger: "troubleshoot this", "debug", error logs) — Structured debugging.
+- **Document** (Trigger: "write this up", "document this") — Generates standardized docs.
+- **Handoff** (Trigger: "drop a breadcrumb", "dead drop", "close out") — Captures session state.
+- **Start** (Trigger: "what's next", "orient me", "where were we") — Surfaces backlog and recent handoffs.
+- **Consolidate** (Trigger: "organize this wip", "consolidate") — Generates a BRIEF inside a messy `wip/` folder.
+- **Cross-link** (Trigger: "cross-link", auto on document creation) — Prevents orphaned files.
+- **Scrub** (Trigger: "scrub", "sanitize") — Interactive redaction of secrets, infra, and identity.
+- **Smooth Brain Review** (Manual only: `@smooth-brain-review`) — Fresh-eyes subagent code review.

@@ -2,7 +2,7 @@
 
 A manual-only, read-only "fresh eyes" code review. It convenes a congress of context-free subagents, each with a different lens. It then tries to refute their findings and reconciles what the code actually does against what we believe it does.
 
-The full procedure is in [`SKILL.md`](SKILL.md). The report template is in [`templates/review.md`](templates/review.md).
+The full procedure is in [`SKILL.md`](SKILL.md), with delegate lens charters and adjudication rules in [`references/`](references/). The report template is in [`templates/review.md`](templates/review.md).
 
 ## Usage
 - `@smooth-brain-review` followed by a target (any code by default, or a diff, branch or PR).
@@ -10,7 +10,7 @@ The full procedure is in [`SKILL.md`](SKILL.md). The report template is in [`tem
 - Add "save the output to `<path>`" to also write the review file. A `.md` path is used as written. A directory gets `YYYY-MM-DD-<slug>.md`. Without a path the review is chat only, with an offer to write to `docs/reviews/`.
 - The skill prints a cost gate (target, roster, estimated subagent runs, resolved output path) and waits for "go" before launching anything.
 
-The skill sets `disable-model-invocation: true`, so it loads only when you mention it explicitly. Remove that line to use it outside OpenCode or to allow natural-language triggering. See the comment in `SKILL.md`.
+The skill sets `disable-model-invocation: true`, so it loads only when you mention it explicitly (e.g. `@smooth-brain-review`). This is intentional: it spends a lot of tokens and must never fire on its own. Remove that line if you (a) use this skill outside OpenCode, where the flag may be unsupported or ignored, or (b) want natural-language triggering such as `"let's do a smooth brain review of x"`. If you remove it, keep the strict "never self-invoke" guard in `SKILL.md` and the cost gate in Step 2.
 
 ## Choosing the subagent and model (cost saving)
 Delegates and verifiers use the `explore` subagent by default. You can name a different subagent in your request, and you can name a model for it as well. This is mainly useful for cutting cost, since a full run is 6 delegates plus up to 8 verifiers.

@@ -31,25 +31,27 @@ These are defined modes of interaction. When the user uses the **Trigger** phras
 
 | Behavior | Trigger Phrases | Purpose |
 |----------|-----------------|---------|
-| **Start** | "orient me", "what's next", "start" | Orient the session based on state files. |
-| **Ideate** | "storm session", "storm sesh", "brainstorm" | Quarantined rapid ideation in `wip/`. |
-| **Consolidate**| "organize this wip", "consolidate" | Tame a messy `wip/` folder with a BRIEF. |
-| **Troubleshoot**| "troubleshoot", "debug", *[error logs]* | Investigate and fix an issue. |
-| **Smooth Brain Review** | *Manual only:* `@smooth-brain-review`, "smooth brain review of X" | Read-only fresh-eyes code review via a congress of context-free subagents. |
-| **Document** | "write this up", "document this" | Generate standardized docs/guides. |
-| **Cross-link**| "cross-link", *[after Documenting]* | Ensure new docs are linked in indexes. |
+| **Start** | "orient me", "what's next", "where were we", "start" | Orient the session based on state files. |
+| **Ideate** | "start a storm sesh", "storm session", "brainstorm", "ideate" | Quarantined rapid ideation in `wip/`. |
+| **Consolidate**| "consolidate", "organize this wip", "make a brief" | Tame a messy `wip/` folder with a BRIEF. |
+| **Troubleshoot**| "troubleshoot this", "debug", *[error / stack trace]* | Investigate and fix an issue. |
+| **Smooth Brain Review** | *Manual only:* `@smooth-brain-review` | Read-only fresh-eyes code review via a congress of context-free subagents. |
+| **Document** | "write this up", "document this", "create a guide" | Generate standardized docs/guides. |
+| **Cross-link**| "cross-link", "index this", *[after creating/moving a doc]* | Ensure new docs are linked in indexes. |
 | **Handoff** | "drop a breadcrumb", "dead drop", "close out"| Capture state for the next session. |
+| **Scrub** | "scrub", "sanitize", "prepare for public/artifacts" | Interactively redact secrets, infra IDs, and org/user identity. |
 | **Install** | *Explicitly:* "install its behaviors" | Persist these behaviors into the target repo. |
 
 ---
 
 ### Start (Session Orientation)
-**Process**: Read the top of `BACKLOG.md` (or current task) and the most recent `wip/<topic>/context.md`. Present a snapshot to the user to let them decide what to do.
+**Process**: Read the `## In Progress` section and newest `# Dead Drop` entry under `## Active Sessions` in `BACKLOG.md`, plus the most recently modified `wip/<topic>/context.md`. Present a snapshot to the user to let them decide what to do.
+*Helper script (when installed):* `.agents/skills/start/scripts/orient.sh`.
 
 **Output Template**:
 ```markdown
 ## Where Things Stand
-> [State from BACKLOG.md, or "No active backlog state"]
+> [Summary of active items from `## In Progress` in BACKLOG.md, or "No active backlog items"]
 
 ## Recent Handoff
 [Summary of the most recent Dead Drop / Breadcrumb]
@@ -65,7 +67,8 @@ These are defined modes of interaction. When the user uses the **Trigger** phras
 ---
 
 ### Ideate (Storm Session)
-**Process**: The agent is **strictly quarantined** to the `wip/<topic>/` directory. You are forbidden from modifying existing source code or `docs/` until the user says "graduate this".
+**Process**: The agent is **strictly quarantined** to the `wip/<topic>/` directory. You are forbidden from modifying existing source code, `docs/`, or `artifacts/` until the user says "graduate this". Scaffolding a requested storm session is an explicit exemption from the `>2-files` alignment checkpoint because the user requested it. Ask for explicit confirmation before deleting or cleaning up `wip/<topic>/` after graduation.
+*Helper script (when installed):* `.agents/skills/ideate/scripts/new-storm.sh <kebab-topic>`.
 
 **Structure**:
 1. Create `wip/<topic>/context.md` (Tracks Goal, Current State, Open Questions, Constraints).
@@ -76,6 +79,7 @@ These are defined modes of interaction. When the user uses the **Trigger** phras
 
 ### Consolidate (WIP Organization)
 **Process**: When a `wip/` folder gets messy (>5 files), synthesize the chaos without moving the files.
+*Helper script (when installed):* `.agents/skills/consolidate/scripts/wip_inventory.sh wip/<topic>`.
 
 **Output Template (`wip/<topic>/BRIEF.md`)**:
 ```markdown
@@ -125,7 +129,8 @@ These are defined modes of interaction. When the user uses the **Trigger** phras
 ---
 
 ### Document
-**Process**: Graduate findings into permanent reference material using YAML frontmatter. Include the primary external reference URL.
+**Process**: Graduate findings into permanent reference material using YAML frontmatter. Include the primary external reference URL. Every doc must include the full key set (`type`, `status`, `system`, `category`, `title`, `tags`, `date`, `related_to`, `references`), with `type` chosen from `Guide`, `Reference`, `Troubleshooting`, `Design`, `ADR`, or `Index`.
+*Helper script (when installed):* `.agents/skills/document/scripts/new-doc.py --type troubleshooting|guide --system <system> --title "<title>"`.
 
 **Troubleshooting Template (`docs/troubleshooting/<system>/<issue>.md`)**:
 ```markdown
@@ -133,6 +138,10 @@ These are defined modes of interaction. When the user uses the **Trigger** phras
 type: Troubleshooting
 status: Active
 system: [System Name]
+category: Troubleshooting
+title: "Fixing [Issue] on [System]"
+tags: [<system>, <topic>]
+date: YYYY-MM-DD
 related_to: []
 references: []
 ---
@@ -149,15 +158,19 @@ references: []
 - [Link Title](URL) - [Brief note]
 ```
 
+**Guide Template (`docs/guides/<system>/<topic>.md`)**: Use `type: Guide`, `category: Guides`, and sections `Overview`, `Prerequisites`, `Configuration`, `Common Pitfalls`, `References`.
+
 ---
 
 ### Cross-Link (Anti-Orphan)
-**Process**: Whenever a new document is created, it MUST be linked in the appropriate index. Find `docs/troubleshooting/README.md` or `docs/guides/README.md` (create if missing) and append: `- [Document Title](./path/to/doc.md) - [One sentence summary]`.
+**Process**: Whenever a new document is created in `docs/` or `artifacts/`, it MUST be linked in the nearest parent `README.md` index (`docs/troubleshooting/README.md`, `docs/guides/README.md`, or nearest `artifacts/.../README.md`; create if missing). Append: `- [Document Title](./path/to/doc.md) - [One sentence summary]`.
+*Helper script (when installed):* `.agents/skills/cross-link/scripts/link_doc.py <doc.md> [--apply] [--check]`.
 
 ---
 
 ### Handoff (Breadcrumb / Dead Drop)
 **Process**: Capture session state explicitly so it can be resumed later.
+*Helper script (when installed):* `.agents/skills/handoff/scripts/dead_drop.sh`.
 
 **Output Template (`BACKLOG.md` under `## Active Sessions`)**:
 ```markdown
@@ -173,10 +186,19 @@ references: []
 
 ---
 
+### Scrub (Interactive Sanitization)
+**Process**: Scan and interactively redact sensitive data (`secrets`, `infra`, `ident`, or all three) before files are committed or graduated. **Never edit files without user confirmation. Never use git commands like "add" or "commit" when dealing with original data.**
+*Helper script (when installed):* `.agents/skills/scrub/scripts/scrub_scan.py <path...>` (output is a floor, not proof).
+1. **Scan**: Collect matches with line numbers across `secrets` (keys, tokens, passwords -> `<REDACTED_API_KEY>`, `<REDACTED_PASSWORD>`), `infra` (internal domains, RFC 1918 IPs, cluster names -> `*.example.com`, `192.0.2.x`, `<INTERNAL_IP>`), and `ident` (company/client names, emails, usernames -> `ExampleCorp`, `user@example.com`, `<USER>`).
+2. **Propose**: Present a table (`Line | Target | Detected (Masked) | Proposed Replacement | Reason`) and ask for confirmation before editing.
+3. **Apply & Verify**: Apply approved replacements and verify syntax.
+
+---
+
 ### Install (Persistent Framework Setup)
 **WARNING:** DO NOT run this process unless the user EXPLICITLY uses the word "install" (e.g., "Read workstyle/working_style.md and install its behaviors"). Default to in-memory adoption.
 
 **Process**: If explicitly instructed to install:
 1. Create an `.agents/skills/` directory tree in the root of the target repository.
-2. Extract each of the 7 behaviors defined in this document (Start, Ideate, Consolidate, Troubleshoot, Document, Cross-link, Handoff) and write them as individual markdown files (e.g., `.agents/skills/ideate/SKILL.md`).
+2. Extract each of the 9 behaviors defined in this document (Start, Ideate, Consolidate, Troubleshoot, Smooth Brain Review, Document, Cross-link, Handoff, Scrub) and write them as individual markdown files (e.g., `.agents/skills/ideate/SKILL.md`).
 3. Generate a root `AGENTS.md` file in the target repository that establishes the "Core Rules of Engagement" and references the new `.agents/skills/` directory.

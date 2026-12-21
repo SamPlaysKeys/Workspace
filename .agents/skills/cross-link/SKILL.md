@@ -1,6 +1,6 @@
 ---
 name: cross-link
-description: Finds and fixes missing index links for newly created files to prevent orphans. Auto-triggers when completing documentation.
+description: Use after creating or moving a doc, or when the user says "cross-link" or "index this". Adds the doc to its README index so no file is orphaned.
 ---
 
 # Cross-Link — Anti-Orphan Convention
@@ -10,22 +10,12 @@ Ensure no file is orphaned. Whenever a new document is graduated or created, it 
 </objective>
 
 ## Triggers
-- A new file is created in `docs/` or `library/`.
+- A new file is created in `docs/` or `artifacts/`.
 - User says "cross-link this" or "index this".
 - Automatically runs at the end of the `document` skill.
 
 ## Process
 
-1. **Identify the Target**: Determine what file was just created or moved.
-2. **Find the Index**: Locate the relevant parent index. 
-   - New troubleshooting doc -> `docs/troubleshooting/README.md` (create if missing)
-   - New guide -> `docs/guides/README.md` (create if missing)
-3. **Update Index**: Append a link to the new file in the index's Table of Contents.
-4. **Update Related**: If the new doc heavily references another existing doc, add a "Related" link to the bottom of the older doc.
-
-## Template (Index Addition)
-
-When updating an index/README, use this format:
-```markdown
-- [Document Title](./path/to/doc.md) - [One sentence summary of the document's purpose]
-```
+1. **Preview Link**: Run `scripts/link_doc.py <doc.md>` (dry-run by default) to locate the nearest parent `README.md`, extract the H1/summary, and preview the target heading and `- [Title](./path/to/doc.md) - Summary` line.
+2. **Apply**: Pass `--apply` (or create the parent `README.md` if missing) to insert the entry idempotently. Use `--check` to audit `docs/guides/` and `docs/troubleshooting/` for orphaned docs.
+3. **Update Related**: If the new doc heavily references another existing doc, add a "Related" link at the bottom of the older doc.

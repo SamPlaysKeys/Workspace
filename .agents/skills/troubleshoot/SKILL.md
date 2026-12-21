@@ -1,6 +1,6 @@
 ---
 name: troubleshoot
-description: Structured debugging and problem solving. Auto-triggers when the user reports an error, bug, or unexpected behavior. Supports fast (default) and slow modes.
+description: Use when the user says "troubleshoot this" or "debug", or pastes an error, stack trace, or failing output. Fast by default; "go slow" or "take our time" switches to methodical mode.
 ---
 
 # Troubleshoot
@@ -10,8 +10,8 @@ Diagnose and resolve issues. Default to a fast, solution-oriented approach ("ove
 </objective>
 
 ## Triggers
-- User reports an error, stack trace, or broken feature.
-- User explicitly says "troubleshoot", "debug", or "fix this".
+- User pastes an error, stack trace, or failing output.
+- User explicitly says "troubleshoot this" or "debug".
 
 ## Modes
 

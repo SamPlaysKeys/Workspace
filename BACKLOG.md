@@ -18,7 +18,7 @@ Human-in-the-loop review and tracking of what has been done and what is in progr
   - [ ] Fix 3 inconsistencies found by the last self-check (approved by Trainer, not yet applied): (1) safety baseline rules 3, 5, 7-10 lack a "Why" while rules 1, 2, 4, 6 have one, contradicting Chapter 1's "every baseline rule carries its reason" (add reasons from the OWASP sources; mark any that are our own reading); (2) Chapter 5 line citing Chapter 6 evidence as showing "mandated structure costs more than offered structure" overstates it (evidence is mandatory delegation + planted anti-patterns); narrow the claim; (3) "Future scope: mixed roles" note contrasts admin-side lint with "per-person CI" though CI wiring is now an optional add-in for developers too. Plan: one small pass on writeup.md + a discussion.md log line, then a third commit.
   - [ ] Trainer review of the safety baseline (DRAFT v0 adapted from OWASP, explicitly unreviewed): rule count/size (10 rules?), mechanical enforcement layer (pre-execution hook, fail closed), baseline bytes vs always-loaded budget; revisit the Chapter 1 vs baseline judgment call (delegated, revisable; alternative = short AGENTS.md pointing to a separate baseline file, considered but not chosen)
   - [ ] Opt-in catalog / distribution details: portal minimum requirements; who reviews catalog additions (Reviewed gate); npm controlled-repo setup (Fallback A); update/versioning story; which opt-in skills ship first; how a script becomes an MCP tool wrapper
-  - [ ] Budgets: pick the total enabled-set description-bytes number; test the ~200-char per-description hypothesis; design trigger precision/recall tests (and whether tool-description evidence transfers to skill descriptions)
+  - [ ] Budgets: pick the total enabled-set description-bytes number; test the ~200-char per-description hypothesis — **measured on `.agents/skills/` (2026-12-21, `chore/skills-efficacy-audit`)**: before = 2,349 chars total across 10 descriptions (`agent-browser` 925, `smooth-brain-review` 263 + 618 chars YAML comments); after = 1,766 chars total across 10 descriptions (max 201 chars, enforced at <=220 via `.github/scripts/check_skills.py`); design trigger precision/recall tests (and whether tool-description evidence transfers to skill descriptions)
   - [ ] Retro design details: Tier 1 vs Tier 2 size threshold (confirm Biwa's selection rule); when the agent offers a retro; retro skill format and location; personal -> shared promotion; acceptance-rate measurement
   - [ ] Pruning pass design/cadence/trigger; precedence + conflict-lint rule set across layered instructions; mixed-model distribution caveat; confirm the triggering pain point (the only part of the audience question still open)
   - [ ] Write the worked example / sample repo layout
@@ -113,6 +113,27 @@ Human-in-the-loop review and tracking of what has been done and what is in progr
 - [ ] **Building a Harness: a process guide** — blog post/guide walking through creating a personal or distributed harness, ordered by the steps of building with a Decision log per debated choice; draft lives in `wip/harness-creation/writeup.md` (8 chapters + minimal default pack + parked mixed-roles scope).
 
 ## Active Sessions
+
+# Dead Drop — 2026-12-21
+
+**In progress:** Skills efficacy audit (`chore/skills-efficacy-audit` draft PR to `main`).
+
+**Just completed:**
+- Fixed skill correctness bugs: full 9-key frontmatter templates in `document/templates/{troubleshooting,guide}.md` matching `guides_frontmatter.py`, real `BACKLOG.md` anchors in `start`, restored git safety rule in `scrub`, replaced nonexistent `library/` in `ideate`/`cross-link`, added `ideate` >2-file exemption + explicit confirmation for `wip/` cleanup, and synced `workstyle/working_style.md` + `.cursor/rules/co-creation.mdc` + `README.md`.
+- Tightened all 10 skill descriptions to trigger-oriented `<=201` char summaries (total 2,349 → 1,766 chars; removed 618 chars of YAML comments from `smooth-brain-review`).
+- Added 7 stdlib/POSIX companion scripts (`new-storm.sh`, `scrub_scan.py`, `new-doc.py`, `link_doc.py`, `dead_drop.sh`, `wip_inventory.sh`, `orient.sh`) with `--help` and safe-by-default behavior.
+- Added stdlib skill linter `.github/scripts/check_skills.py` wired into `.githooks/pre-commit`.
+- Split `smooth-brain-review` lens charters and adjudication rules into `references/{lenses,adjudication}.md` and ported identically to `artifacts/code-review/skills/smooth-brain-review/`.
+
+**Next step:** Trainer reviews the draft PR and decides on the open items below.
+
+**Open threads (open decisions, not changed in this PR):**
+1. Whether bare `"start"` trigger in `start` is too broad.
+2. Whether `agent-browser` should live only in `~/.agents/skills` (repo copy shadows it).
+3. Matching trigger-table update for `workspace-behaviors` skill in `~/.agents/skills` (outside this repo).
+4. `docs/reviews/` and `type: Review` are not valid for `sync_pages.py` unless `category` and `status` are added.
+5. Whether OpenCode honors `hidden: true` on `agent-browser`.
+6. Existing `docs/troubleshooting/` docs lack `category`/`title`/`tags`, so `sync_pages.py` skips them.
 
 # Dead Drop — 2026-12-15
 

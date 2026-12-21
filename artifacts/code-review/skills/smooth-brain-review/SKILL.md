@@ -1,13 +1,7 @@
 ---
 name: smooth-brain-review
-description: Manual-only, read-only "fresh eyes" code review. Convenes a congress of context-free subagents (multiple viewpoints), cross-examines their findings, and reconciles what the code actually does against stated intent. Invoke only via explicit `@smooth-brain-review`.
-# NOTE: `disable-model-invocation: true` hides this skill from the model's skill list,
-# so it loads ONLY when explicitly mentioned (e.g. `@smooth-brain-review`). This is
-# intentional: the skill spends a lot of tokens and must never fire on its own.
-# Remove this line if you (a) use this skill outside OpenCode, where the flag may be
-# unsupported or ignored, or (b) want natural-language triggering such as
-# "let's do a smooth brain review of x". If you remove it, keep the strict
-# "never self-invoke" guard below and the cost gate in Step 2.
+description: Manual only. Read-only fresh-eyes code review by a congress of context-free subagents, cross-examined and reconciled against stated intent. Invoke only via @smooth-brain-review.
+# Intentional: hides skill from auto-invocation due to high token cost; see README.md.
 disable-model-invocation: true
 ---
 
@@ -75,66 +69,27 @@ Proceed?
 Echo the **resolved** output path so typos are caught before tokens are spent. One "go" approves both the launch and the file write.
 
 ## Step 3 — Convene the Congress
+**Read `references/lenses.md` before Step 3** for the withheld-material rules, delegate rules, output schema, and lens charters.
+
 Spawn all delegates **in parallel** using the `explore` subagent (read-only by construction), or the subagent/model the user requested in Step 1. Each delegate starts with a fresh context. Verifiers in Step 4 use the same subagent and model.
 
 ### Neutral brief (identical for every delegate)
 Contains only:
 - The target: file/directory paths, or the exact read-only command to view the diff (`git diff A...B`, `gh pr diff <n>`). If a delegate cannot run commands, inline the diff instead, chunked by file.
-- The output schema (below).
-- The rules (below).
-- That delegate's lens charter (below).
+- The withheld-material rules, delegate rules, output schema, and that delegate's lens charter (from `references/lenses.md`).
 - A note on paths: quote or escape any path containing spaces in commands (e.g. `"/path/Personal Projects/x"`, or `\ ` inside `set rtp+=`).
 
 It must **not** contain: intent, PR/commit text, ticket links, prior findings, or anything from this conversation.
 
-### Repo layout vs. withheld material
-Delegates **may list the repo layout** (`git ls-files`, `ls`, `find`, glob) so they can tell whether files such as `plugin/`, tests, CI, or config exist. Listing names is allowed; **reading the withheld material is not.** State this explicitly in the brief:
-- Do not open or read README files, CHANGELOGs, docs, help files, prior reviews, or any other file that states intent. Their names may appear in a listing; do not read them.
-- Do not read commit messages or PR text (`git log`, `git show`, `gh pr view`).
-- Read only the target files and what is needed to confirm what exists around them.
-
-### Rules for every delegate
-- Do not assume intent. If behavior looks deliberate, report it as **undocumented behavior**; do not excuse it.
-- Verify before claiming. Cite `file:line`. Mark each claim *verified* (read the line / ran a read-only command), *inferred*, or *assumed*.
-- Read-only: never edit, create, or delete files.
-- Report what you could not verify.
-- Do not stop at the first finding.
-
-### Output schema (each finding)
-`severity (Critical|High|Medium|Low) | file:line | claim | evidence | confidence (verified|inferred|assumed) | could-not-verify`
-
-### Lens charters
-| Delegate | Charter |
-|---|---|
-| **Smooth Brain** | Plain-language only: what does this code actually do, step by step? No judgment, no intent, no fixes. Output a short summary plus a list of anything you could not explain. This is the blind read. |
-| **Skeptic** | Logic and correctness: edge-case inputs, off-by-ones, wrong conditions, type/null surprises, wrong assumptions baked into branches. |
-| **Saboteur** | Failure paths: errors, partial failure, retries, timeouts, idempotency, "what if this runs twice, or never, or half-way". |
-| **Gatekeeper** | Security and trust boundaries: untrusted input, injection, secrets, permissions, data exposure. |
-| **Operator** | Hidden dependencies: environment, ordering, shared state, config, other files, deploy-time and runtime surprises. |
-| **Maintainer** | Newcomer's view: readability, naming, "what would I be afraid to change", and omissions (missing tests, docs, handling). |
-
-`quick` runs Smooth Brain, Skeptic, and Saboteur only. **Smooth Brain is mandatory in every mode.**
-
 ## Step 4 — Deliberation
+**Read `references/adjudication.md` before Step 4** for verifier eligibility, temp-directory execution rules, and main-agent severity re-rating.
+
 Main agent processes the delegate output:
 1. **Cluster and dedupe** findings by location and claim.
 2. **Convergence:** a finding raised by 2+ lenses gains confidence; record which lenses.
 3. **Contested:** where lenses disagree, keep both positions side by side.
-4. **Adjudication wave:** spawn fresh, context-free `explore` verifiers (parallel) to try to **refute** each of these:
-   - every High/Critical finding;
-   - every single-lens finding;
-   - every **convergent finding where all agreeing lenses marked it `inferred` or `assumed`** (agreement between guesses is not evidence); and
-   - any finding where the delegates disagree on severity by two or more levels.
-
-   A verifier gets only the claim, the cited location, and the target access method, and must cite code evidence to refute.
-   - **Verifiers may run code** to test a claim (e.g. a headless runtime, a script, a test), under these rules:
-     - Run only inside a temp directory (the environment's designated temp dir if one is given, otherwise a fresh `mktemp -d`). Copy or reference target files; do not run anything that writes into the target.
-     - Never create, edit, or delete files in the target, and leave no build artifacts, caches, or lockfiles there.
-     - Quote or escape paths containing spaces.
-     - Report the exact command and output as evidence.
-   - **Confirmed** = survived refutation. **Refuted** = dropped, but counted. **Inconclusive** = moved to "Contested / unverified".
-   - Cap at 8 verifiers; if more findings qualify, batch by file.
-5. **Severity re-rating (main agent):** delegates tend to inflate severity (e.g. "no tests" as High). After adjudication, set the final severity for each confirmed finding yourself, judging real-world impact, likelihood, and the size and nature of the target. Where it differs from the delegates' rating, keep the final rating and note the change and reason briefly (e.g. "High → Low: 30-line plugin"). Use the final rating in the report and file.
+4. **Adjudication wave:** spawn fresh, context-free verifiers in parallel per `references/adjudication.md` (cap 8).
+5. **Severity re-rating:** set final severities yourself per `references/adjudication.md`.
 
 ## Step 5 — Reconcile
 Compare the Smooth Brain summary against the beliefs set aside in the reset declaration (stated intent, PR text, prior claims). Report each mismatch: what was believed, what the code does, evidence.

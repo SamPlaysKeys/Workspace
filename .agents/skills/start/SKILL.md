@@ -1,6 +1,6 @@
 ---
 name: start
-description: Quick session orientation — surfaces state, recent handoffs, and suggests focus. Auto-triggers on "where were we", "what's next", or explicitly starting a session.
+description: Use when a session begins or the user says "orient me", "what's next", "where were we", or a bare "start". Summarizes BACKLOG.md and the latest handoff into 3 focus options; invents no tasks.
 ---
 
 # Start — Session Orientation
@@ -15,15 +15,14 @@ Provide a structured snapshot of the workspace to help the user decide what to w
 
 ## Process
 
-1. **Read Backlog State**: Read the top of `BACKLOG.md` (specifically the `> State:` line or current active task).
-2. **Read Handoff**: Look for the most recent `BACKLOG.md` (under `## Active Sessions`) or `wip/<topic>/context.md` that was updated.
-3. **Format Output**: Use the strict template below to present a compact snapshot. Do NOT invent tasks. 
+1. **Gather State**: Run `scripts/orient.sh` (read-only) to print `BACKLOG.md` `## In Progress`, the newest `# Dead Drop` under `## Active Sessions`, and the most recently modified `wip/<topic>/context.md`. Read that `context.md` if relevant.
+2. **Format Output**: Use the strict template below to present a compact snapshot. Do NOT invent tasks. 
 
 ## Template
 
 ```markdown
 ## Where Things Stand
-> [State line from BACKLOG.md, or "No active backlog state"]
+> [Summary of active items from `## In Progress` in BACKLOG.md, or "No active backlog items"]
 
 ## Recent Handoff
 [One paragraph summary of the most recent Dead Drop / Breadcrumb]

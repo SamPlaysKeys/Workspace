@@ -1,6 +1,6 @@
 ---
 name: document
-description: Generates standardized documentation (troubleshooting, guides, architecture) with consistent frontmatter.
+description: Use when the user says "write this up", "document this", or "create a guide", or when troubleshoot hands off a resolved fix. Writes a docs/troubleshooting or docs/guides page with standard frontmatter.
 ---
 
 # Document
@@ -15,79 +15,12 @@ Create consistent, frontmatter-rich documentation. This skill is often called at
 
 ## Process
 
-1. Determine the `type` of output requested (Troubleshooting vs. Guide vs. Reusable Artifact / Plan Template).
-2. Extract the relevant context from the conversation history, **especially the primary external reference URL**.
-3. Generate the output using the exact templates below.
-4. Save to the appropriate directory:
-   - Reference documentation -> `docs/troubleshooting/` or `docs/guides/`
-   - Reusable automation templates, scripts, manifests, and AI execution plan templates -> `artifacts/<system>/` or `artifacts/templates/`
+1. Determine the output target: `troubleshooting` or `guide` (valid `type` values in `.github/scripts/guides_frontmatter.py`: `Guide`, `Reference`, `Troubleshooting`, `Design`, `ADR`, `Index`) vs. reusable artifact under `artifacts/<system>/`.
+2. For `docs/troubleshooting/` or `docs/guides/`, run `scripts/new-doc.py --type troubleshooting|guide --system <system> --title "<title>"` to generate the frontmatter-complete skeleton from `templates/`.
+3. Fill in the sections from conversation history, **including the primary external reference URL** (less is more: prefer one authoritative source).
+4. Hand off to `cross-link` so the new doc is indexed in its parent `README.md`.
 
 ## Templates
 
-### 1. Troubleshooting (Remediation)
-**Use when**: Documenting a specific error, bug, or failure and how to fix it.
-**Path**: `docs/troubleshooting/<system>/<issue-name>.md`
-
-```markdown
----
-type: Troubleshooting
-status: Active
-system: [System Name]
-related_to: []
-references: []
----
-
-# Fixing [Issue Name] on [System]
-
-## Symptoms
-[What the user sees, exact error messages, stack traces]
-
-## Root Cause
-[Brief explanation of why it failed]
-
-## Resolution
-[Step-by-step fix]
-1. ...
-2. ...
-
-## Verification
-[How to confirm it's fixed]
-
-## References
-[Less is more. If a single authoritative resource covers the solution, only include that one.]
-- [Link Title](URL) - [Brief note on what this link provided]
-```
-
-### 2. Guide (Prevention / Setup)
-**Use when**: Documenting how to set something up correctly, or how to avoid an issue entirely.
-**Path**: `docs/guides/<system>/<topic>.md`
-
-```markdown
----
-type: Guide
-status: Active
-system: [System Name]
-related_to: []
-references: []
----
-
-# [Topic / Setup] for [System]
-
-## Overview
-[What this configures and why it matters]
-
-## Prerequisites
-- [Requirement 1]
-
-## Configuration
-[Step-by-step setup]
-1. ...
-2. ...
-
-## Common Pitfalls
-[What to avoid, learned from past troubleshooting]
-
-## References
-[Less is more. If a single authoritative resource covers the solution, only include that one.]
-- [Link Title](URL) - [Brief note on what this link provided]
-```
+- **Troubleshooting** (`docs/troubleshooting/<system>/<issue>.md`): [`templates/troubleshooting.md`](templates/troubleshooting.md)
+- **Guide** (`docs/guides/<system>/<topic>.md`): [`templates/guide.md`](templates/guide.md)

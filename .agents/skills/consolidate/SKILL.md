@@ -1,6 +1,6 @@
 ---
 name: consolidate
-description: Organizes a messy WIP/Storm Session folder into a structured Abstract and Table of Contents. Auto-triggers on "consolidate this", "organize the wip", or "create a brief".
+description: Use when the user says "consolidate", "organize this wip", or "make a brief", or a wip/<topic>/ folder passes 5 files. Writes wip/<topic>/BRIEF.md (abstract, scope, TOC).
 ---
 
 # Consolidate — WIP Organization
@@ -15,9 +15,9 @@ Keep work safely quarantined in `wip/` while preventing it from becoming an unma
 
 ## Process
 
-1. **Scan the WIP**: Analyze `wip/<topic>/discussion.md`, `context.md`, and all files in `scratch/`.
-2. **Synthesize**: Extract the core problem statement, the decided scope, and catalog the existing files.
-3. **Generate Brief**: Create or update `wip/<topic>/BRIEF.md` using the template below.
+1. **Inventory**: Run `scripts/wip_inventory.sh wip/<topic>` (read-only) to count files, check the `>5` threshold, and generate starter TOC lines.
+2. **Synthesize**: Read `context.md`, `discussion.md`, and `scratch/` files to extract the core problem statement and scope boundaries.
+3. **Generate Brief**: Create or update `wip/<topic>/BRIEF.md` using the template below (replacing placeholder descriptions on the generated TOC lines).
 4. **Clean up**: Offer to archive or delete dead-end scratch files that are no longer relevant to the consolidated brief.
 
 ## Template: `wip/<topic>/BRIEF.md`
