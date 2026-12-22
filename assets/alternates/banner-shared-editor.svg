@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-labelledby="t d">
+  <title id="t">AI Workspace</title>
+  <desc id="d">A shared editor window where a human cursor and an agent cursor edit the same document, headlined AI Workspace.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0f24"/>
+      <stop offset="0.5" stop-color="#120a2e"/>
+      <stop offset="1" stop-color="#1b0b2e"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22e5ff"/>
+      <stop offset="0.5" stop-color="#b86bff"/>
+      <stop offset="1" stop-color="#ff4fd8"/>
+    </linearGradient>
+    <radialGradient id="auraL" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#22e5ff" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#22e5ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="auraR" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ff4fd8" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ff4fd8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ffffff" fill-opacity="0.07"/>
+    </pattern>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowBig" x="-20%" y="-60%" width="140%" height="220%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+    <clipPath id="typeA"><rect x="100" y="132" width="0" height="20"><animate attributeName="width" values="0;290;290;0" keyTimes="0;0.35;0.9;1" dur="9s" repeatCount="indefinite"/></rect></clipPath>
+    <clipPath id="typeB"><rect x="880" y="132" width="0" height="20"><animate attributeName="width" values="0;0;290;290;0" keyTimes="0;0.2;0.55;0.9;1" dur="9s" repeatCount="indefinite"/></rect></clipPath>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#bg)"/>
+  <rect width="1200" height="400" fill="url(#dots)"/>
+  <circle cx="230" cy="220" r="260" fill="url(#auraL)"/>
+  <circle cx="970" cy="220" r="260" fill="url(#auraR)"/>
+
+  <!-- editor window -->
+  <g filter="url(#shadow)">
+    <rect x="50" y="30" width="1100" height="340" rx="14" fill="#0d1226" stroke="#ffffff" stroke-opacity="0.12"/>
+  </g>
+  <path d="M50 44a14 14 0 0 1 14-14H1136a14 14 0 0 1 14 14V68H50Z" fill="#161c38"/>
+  <circle cx="76" cy="49" r="6" fill="#ff5f57"/>
+  <circle cx="98" cy="49" r="6" fill="#febc2e"/>
+  <circle cx="120" cy="49" r="6" fill="#28c840"/>
+  <g font-family="'SF Mono',Menlo,Consolas,monospace" font-size="12">
+    <rect x="160" y="38" width="250" height="30" rx="6" fill="#0d1226"/>
+    <text x="178" y="58" fill="#cfe0ff">workspace.md</text>
+    <text x="268" y="58" fill="#22e5ff" fill-opacity="0.9">● live</text>
+    <text x="440" y="58" fill="#6f7aa3">wip/  docs/  planning/</text>
+  </g>
+  <!-- presence avatars -->
+  <g font-family="'SF Mono',Menlo,Consolas,monospace" font-size="12" font-weight="700">
+    <circle cx="1068" cy="49" r="12" fill="#22e5ff"/>
+    <text x="1068" y="53.5" text-anchor="middle" fill="#04121a">you</text>
+    <circle cx="1096" cy="49" r="12" fill="#ff4fd8" stroke="#161c38" stroke-width="2"/>
+    <text x="1096" y="53.5" text-anchor="middle" fill="#2a0620" font-size="14">✦</text>
+    <circle cx="1124" cy="49" r="4" fill="#28c840"><animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <!-- gutter -->
+  <g font-family="'SF Mono',Menlo,Consolas,monospace" font-size="12" fill="#4a5380" text-anchor="end">
+    <text x="84" y="104">1</text><text x="84" y="128">2</text><text x="84" y="152">3</text>
+    <text x="84" y="176">4</text><text x="84" y="200">5</text><text x="84" y="224">6</text>
+    <text x="84" y="248">7</text><text x="84" y="272">8</text><text x="84" y="296">9</text>
+    <text x="84" y="320">10</text>
+  </g>
+  <path d="M92 76V360" stroke="#ffffff" stroke-opacity="0.06"/>
+
+  <!-- left column: human lines -->
+  <g font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13">
+    <text x="100" y="104" fill="#6f7aa3">## today's session</text>
+    <text x="100" y="128" fill="#cfe0ff"><tspan fill="#22e5ff">- [x]</tspan> bring a half-baked idea</text>
+    <g clip-path="url(#typeA)"><text x="100" y="152" fill="#cfe0ff"><tspan fill="#22e5ff">- [x]</tspan> "what if we tried…?"</text></g>
+    <text x="100" y="176" fill="#cfe0ff"><tspan fill="#22e5ff">- [ ]</tspan> pick a direction</text>
+    <rect x="100" y="224" width="222" height="22" fill="#22e5ff" fill-opacity="0.16"/>
+    <text x="100" y="240" fill="#cfe0ff">steer the vision, keep taste</text>
+    <rect x="322" y="226" width="2" height="18" fill="#22e5ff"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.5;0.5;1;1" dur="1.1s" repeatCount="indefinite"/></rect>
+    <g transform="translate(324 205)">
+      <rect width="38" height="17" rx="3" fill="#22e5ff"/>
+      <text x="19" y="12.5" text-anchor="middle" font-size="11" font-weight="700" fill="#04121a">you</text>
+      <animateTransform attributeName="transform" type="translate" values="324 205;324 205;334 181;334 181;324 205" keyTimes="0;0.3;0.45;0.8;1" dur="9s" repeatCount="indefinite"/>
+    </g>
+    <text x="100" y="296" fill="#6f7aa3">// ideas welcome, no wrong turns</text>
+  </g>
+
+  <!-- right column: agent lines -->
+  <g font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13">
+    <text x="880" y="104" fill="#6f7aa3">## agent notes</text>
+    <text x="880" y="128" fill="#cfe0ff"><tspan fill="#ff4fd8">- [x]</tspan> recalled prior context</text>
+    <g clip-path="url(#typeB)"><text x="880" y="152" fill="#cfe0ff"><tspan fill="#ff4fd8">- [x]</tspan> drafted 3 options</text></g>
+    <text x="880" y="176" fill="#cfe0ff"><tspan fill="#ff4fd8">- [ ]</tspan> verify, then build</text>
+    <rect x="880" y="248" width="186" height="22" fill="#ff4fd8" fill-opacity="0.16"/>
+    <text x="880" y="264" fill="#cfe0ff">draft · test · document</text>
+    <rect x="1066" y="250" width="2" height="18" fill="#ff4fd8"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.5;0.5;1;1" dur="1.1s" repeatCount="indefinite"/></rect>
+    <g>
+      <rect width="56" height="17" rx="3" fill="#ff4fd8"/>
+      <text x="28" y="12.5" text-anchor="middle" font-size="11" font-weight="700" fill="#2a0620">agent</text>
+      <animateTransform attributeName="transform" type="translate" values="1012 229;1012 229;990 205;990 205;1012 229" keyTimes="0;0.35;0.5;0.8;1" dur="9s" repeatCount="indefinite"/>
+    </g>
+    <text x="880" y="296" fill="#6f7aa3">// handoff saved to planning/</text>
+  </g>
+
+  <!-- title block -->
+  <text x="600" y="176" text-anchor="middle" textLength="400" lengthAdjust="spacingAndGlyphs"
+        font-family="'Arial Black','Helvetica Neue',Impact,sans-serif" font-weight="900" font-size="62"
+        fill="#0d1226" stroke="url(#titleGrad)" stroke-width="2.5" paint-order="stroke" filter="url(#glowBig)">AI WORKSPACE</text>
+  <text x="600" y="210" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="14" letter-spacing="3" fill="#cfe0ff">where we build things together</text>
+  <g stroke="url(#titleGrad)" stroke-width="2" stroke-linecap="round" opacity="0.9">
+    <path d="M470 228H730"/>
+    <path d="M520 240H680" stroke-opacity="0.5"/>
+  </g>
+
+  <!-- comment bubbles -->
+  <g font-family="'SF Mono',Menlo,Consolas,monospace" font-size="12">
+    <g>
+      <rect x="430" y="266" width="150" height="28" rx="14" fill="#22e5ff" fill-opacity="0.15" stroke="#22e5ff" stroke-opacity="0.7"/>
+      <text x="505" y="284" text-anchor="middle" fill="#cdf8ff">what if we…?</text>
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="4s" repeatCount="indefinite"/>
+    </g>
+    <g>
+      <rect x="620" y="298" width="150" height="28" rx="14" fill="#ff4fd8" fill-opacity="0.15" stroke="#ff4fd8" stroke-opacity="0.7"/>
+      <text x="695" y="316" text-anchor="middle" fill="#ffd3f4">draft ready ✓</text>
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 4;0 0" dur="4.6s" repeatCount="indefinite"/>
+    </g>
+  </g>
+
+  <!-- status bar -->
+  <path d="M50 340H1150V356a14 14 0 0 1-14 14H64a14 14 0 0 1-14-14Z" fill="#161c38"/>
+  <g font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11">
+    <circle cx="74" cy="355" r="4" fill="#28c840"><animate attributeName="opacity" values="1;0.35;1" dur="2s" repeatCount="indefinite"/></circle>
+    <text x="86" y="359" fill="#9fb0e0">2 collaborators</text>
+    <text x="600" y="359" text-anchor="middle" fill="#6f7aa3" letter-spacing="2">START → IDEATE → CONSOLIDATE → TROUBLESHOOT → DOCUMENT → HANDOFF</text>
+    <text x="1126" y="359" text-anchor="end" fill="#9fb0e0">co-creating</text>
+  </g>
+</svg>

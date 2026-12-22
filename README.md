@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="AI Workspace — a co-creation space for humans and agents" width="100%">
+</p>
+
 # Workspace
 
 A personal workspace for brainstorming, planning, troubleshooting, and building — with AI collaboration conventions baked in.

@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-labelledby="t d">
+  <title id="t">AI Workspace</title>
+  <desc id="d">A glowing race track with six stations (Start, Ideate, Consolidate, Troubleshoot, Document, Handoff). A human runner and an agent runner pace each other around the loop, circling the title AI Workspace.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050a14"/>
+      <stop offset="1" stop-color="#0a0720"/>
+    </linearGradient>
+    <linearGradient id="trackGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22e5ff"/>
+      <stop offset="0.5" stop-color="#b86bff"/>
+      <stop offset="1" stop-color="#ff4fd8"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#39ffb0"/>
+      <stop offset="0.35" stop-color="#22e5ff"/>
+      <stop offset="0.7" stop-color="#b86bff"/>
+      <stop offset="1" stop-color="#ff4fd8"/>
+    </linearGradient>
+    <linearGradient id="streakL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22e5ff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#22e5ff" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="streakR" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff4fd8" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ff4fd8" stop-opacity="0.9"/>
+    </linearGradient>
+    <radialGradient id="infield" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#b86bff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#b86bff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M30 0H0V30" fill="none" stroke="#22e5ff" stroke-opacity="0.05"/>
+    </pattern>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowBig" x="-20%" y="-60%" width="140%" height="220%">
+      <feGaussianBlur stdDeviation="6" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <path id="lane1" d="M260 50H940A150 150 0 0 1 940 350H260A150 150 0 0 1 260 50Z"/>
+    <path id="lane2" d="M260 60H940A140 140 0 0 1 940 340H260A140 140 0 0 1 260 60Z"/>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#bg)"/>
+  <rect width="1200" height="400" fill="url(#grid)"/>
+  <ellipse cx="600" cy="200" rx="560" ry="190" fill="url(#infield)"/>
+
+  <!-- speed streaks at the edges -->
+  <g>
+    <rect x="0" y="120" width="170" height="2" fill="url(#streakL)"><animate attributeName="opacity" values="0.2;1;0.2" dur="2.2s" repeatCount="indefinite"/></rect>
+    <rect x="0" y="200" width="100" height="1.5" fill="url(#streakL)"><animate attributeName="opacity" values="1;0.2;1" dur="1.8s" repeatCount="indefinite"/></rect>
+    <rect x="0" y="280" width="140" height="2" fill="url(#streakL)"><animate attributeName="opacity" values="0.3;1;0.3" dur="2.7s" repeatCount="indefinite"/></rect>
+    <rect x="1030" y="120" width="170" height="2" fill="url(#streakR)"><animate attributeName="opacity" values="1;0.2;1" dur="2.4s" repeatCount="indefinite"/></rect>
+    <rect x="1100" y="200" width="100" height="1.5" fill="url(#streakR)"><animate attributeName="opacity" values="0.2;1;0.2" dur="1.9s" repeatCount="indefinite"/></rect>
+    <rect x="1060" y="280" width="140" height="2" fill="url(#streakR)"><animate attributeName="opacity" values="1;0.3;1" dur="2.6s" repeatCount="indefinite"/></rect>
+  </g>
+
+  <!-- track -->
+  <g fill="none" stroke="url(#trackGrad)">
+    <use xlink:href="#lane1" href="#lane1" stroke-width="2.5" filter="url(#glow)"/>
+    <use xlink:href="#lane2" href="#lane2" stroke-width="1.5" stroke-opacity="0.55"/>
+    <path d="M260 30H940A170 170 0 0 1 940 370H260A170 170 0 0 1 260 30Z" stroke-width="1" stroke-opacity="0.35" stroke-dasharray="2 8"/>
+    <path d="M260 70H940A130 130 0 0 1 940 330H260A130 130 0 0 1 260 70Z" stroke-width="1" stroke-opacity="0.35" stroke-dasharray="2 8"/>
+  </g>
+  <!-- flowing lane markers -->
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="10 40" stroke-linecap="round">
+    <use xlink:href="#lane1" href="#lane1"><animate attributeName="stroke-dashoffset" from="0" to="-200" dur="6s" repeatCount="indefinite"/></use>
+  </g>
+
+  <!-- start/finish line -->
+  <g stroke="#ffffff" stroke-width="3" opacity="0.9">
+    <path d="M260 30V70" stroke-dasharray="5 5"/>
+  </g>
+
+  <!-- stations -->
+  <g font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11" letter-spacing="2" text-anchor="middle">
+    <g filter="url(#glow)">
+      <circle cx="400" cy="50" r="7" fill="#050a14" stroke="#39ffb0" stroke-width="2.5"/>
+      <circle cx="600" cy="50" r="7" fill="#050a14" stroke="#22e5ff" stroke-width="2.5"/>
+      <circle cx="800" cy="50" r="7" fill="#050a14" stroke="#b86bff" stroke-width="2.5"/>
+      <circle cx="800" cy="350" r="7" fill="#050a14" stroke="#ff4fd8" stroke-width="2.5"/>
+      <circle cx="600" cy="350" r="7" fill="#050a14" stroke="#ffc83d" stroke-width="2.5"/>
+      <circle cx="400" cy="350" r="7" fill="#050a14" stroke="#39ffb0" stroke-width="2.5"/>
+    </g>
+    <text x="400" y="22" fill="#39ffb0">01 START</text>
+    <text x="600" y="22" fill="#22e5ff">02 IDEATE</text>
+    <text x="800" y="22" fill="#b86bff">03 CONSOLIDATE</text>
+    <text x="800" y="384" fill="#ff4fd8">04 TROUBLESHOOT</text>
+    <text x="600" y="384" fill="#ffc83d">05 DOCUMENT</text>
+    <text x="400" y="384" fill="#39ffb0">06 HANDOFF</text>
+  </g>
+
+  <!-- runners: you (cyan) + agent (magenta), pacing each other -->
+  <g filter="url(#glow)">
+    <g fill="#22e5ff">
+      <circle r="2" opacity="0.15"><animateMotion dur="14s" begin="-0.8s" repeatCount="indefinite"><mpath xlink:href="#lane1" href="#lane1"/></animateMotion></circle>
+      <circle r="3" opacity="0.3"><animateMotion dur="14s" begin="-0.6s" repeatCount="indefinite"><mpath xlink:href="#lane1" href="#lane1"/></animateMotion></circle>
+      <circle r="4" opacity="0.5"><animateMotion dur="14s" begin="-0.4s" repeatCount="indefinite"><mpath xlink:href="#lane1" href="#lane1"/></animateMotion></circle>
+      <circle r="5" opacity="0.7"><animateMotion dur="14s" begin="-0.2s" repeatCount="indefinite"><mpath xlink:href="#lane1" href="#lane1"/></animateMotion></circle>
+      <circle r="7" fill="#ffffff" stroke="#22e5ff" stroke-width="3"><animateMotion dur="14s" begin="0s" repeatCount="indefinite"><mpath xlink:href="#lane1" href="#lane1"/></animateMotion></circle>
+    </g>
+    <g fill="#ff4fd8">
+      <circle r="2" opacity="0.15"><animateMotion dur="14s" begin="-0.85s" repeatCount="indefinite"><mpath xlink:href="#lane2" href="#lane2"/></animateMotion></circle>
+      <circle r="3" opacity="0.3"><animateMotion dur="14s" begin="-0.65s" repeatCount="indefinite"><mpath xlink:href="#lane2" href="#lane2"/></animateMotion></circle>
+      <circle r="4" opacity="0.5"><animateMotion dur="14s" begin="-0.45s" repeatCount="indefinite"><mpath xlink:href="#lane2" href="#lane2"/></animateMotion></circle>
+      <circle r="5" opacity="0.7"><animateMotion dur="14s" begin="-0.25s" repeatCount="indefinite"><mpath xlink:href="#lane2" href="#lane2"/></animateMotion></circle>
+      <circle r="7" fill="#ffffff" stroke="#ff4fd8" stroke-width="3"><animateMotion dur="14s" begin="-0.05s" repeatCount="indefinite"><mpath xlink:href="#lane2" href="#lane2"/></animateMotion></circle>
+    </g>
+  </g>
+
+  <!-- infield HUD -->
+  <g font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11">
+    <g transform="translate(150 150)">
+      <path d="M0 8V0H8M112 0H120V8M120 82V90H112M8 90H0V82" fill="none" stroke="#22e5ff" stroke-width="2"/>
+      <text x="12" y="22" fill="#22e5ff" letter-spacing="2">YOU</text>
+      <text x="12" y="42" fill="#9fb4c8">intent</text>
+      <text x="12" y="58" fill="#9fb4c8">taste</text>
+      <text x="12" y="74" fill="#9fb4c8">direction</text>
+    </g>
+    <g transform="translate(930 150)">
+      <path d="M0 8V0H8M112 0H120V8M120 82V90H112M8 90H0V82" fill="none" stroke="#ff4fd8" stroke-width="2"/>
+      <text x="108" y="22" text-anchor="end" fill="#ff4fd8" letter-spacing="2">AGENT</text>
+      <text x="108" y="42" text-anchor="end" fill="#9fb4c8">recall</text>
+      <text x="108" y="58" text-anchor="end" fill="#9fb4c8">drafts</text>
+      <text x="108" y="74" text-anchor="end" fill="#9fb4c8">verify</text>
+    </g>
+  </g>
+
+  <!-- title -->
+  <text x="600" y="206" text-anchor="middle" textLength="520" lengthAdjust="spacingAndGlyphs"
+        font-family="'Arial Black','Helvetica Neue',Impact,sans-serif" font-weight="900" font-size="66"
+        fill="#06081a" stroke="url(#titleGrad)" stroke-width="2.5" paint-order="stroke" filter="url(#glowBig)">AI WORKSPACE</text>
+  <text x="600" y="240" text-anchor="middle" textLength="440" lengthAdjust="spacing"
+        font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" letter-spacing="4" fill="#cfe9ff" fill-opacity="0.9">CO-CREATION · SAME TRACK · SAME PACE</text>
+
+  <!-- stars -->
+  <g fill="#ffffff">
+    <circle cx="60" cy="50" r="1.2" opacity="0.6"/><circle cx="1140" cy="62" r="1.2" opacity="0.6"/>
+    <circle cx="90" cy="340" r="1" opacity="0.5"/><circle cx="1110" cy="330" r="1.2" opacity="0.5"/>
+    <circle cx="200" cy="20" r="1" opacity="0.4"/><circle cx="1000" cy="380" r="1" opacity="0.4"/>
+  </g>
+</svg>

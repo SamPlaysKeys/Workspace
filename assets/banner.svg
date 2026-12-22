@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-labelledby="t d">
+  <title id="t">AI Workspace</title>
+  <desc id="d">A neon circuit-board banner: a human and an AI converge on a glowing core labelled AI Workspace, a co-creation space.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#04050d"/>
+      <stop offset="1" stop-color="#0c0722"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#39ffb0"/>
+      <stop offset="0.35" stop-color="#22e5ff"/>
+      <stop offset="0.7" stop-color="#b86bff"/>
+      <stop offset="1" stop-color="#ff4fd8"/>
+    </linearGradient>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#22e5ff" stop-opacity="0.32"/>
+      <stop offset="0.6" stop-color="#b86bff" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#b86bff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="streakL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#39ffb0" stop-opacity="0"/>
+      <stop offset="1" stop-color="#39ffb0" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="streakR" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff4fd8" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ffc83d" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b86bff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#b86bff" stop-opacity="0.55"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#22e5ff" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glowBig" x="-30%" y="-60%" width="160%" height="220%">
+      <feGaussianBlur stdDeviation="7" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <path id="tr1" d="M205 212H290L330 172H430L465 207H505"/>
+    <path id="tr2" d="M205 262H290L330 302H430L465 267H505"/>
+    <path id="tr3" d="M0 340H170L200 370H236"/>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#bg)"/>
+  <rect width="1200" height="400" fill="url(#grid)"/>
+
+  <!-- perspective floor -->
+  <g stroke="url(#floor)" stroke-width="1" fill="none">
+    <path d="M600 215L-200 400M600 215L-80 400M600 215L40 400M600 215L160 400M600 215L280 400M600 215L400 400M600 215L500 400M600 215L600 400M600 215L700 400M600 215L800 400M600 215L920 400M600 215L1040 400M600 215L1160 400M600 215L1280 400M600 215L1400 400"/>
+  </g>
+  <g stroke="#b86bff" stroke-opacity="0.22" stroke-width="1">
+    <path d="M0 262H1200M0 292H1200M0 326H1200M0 366H1200"/>
+  </g>
+
+  <!-- speed streaks -->
+  <g>
+    <rect x="0" y="96" width="260" height="2" fill="url(#streakL)">
+      <animate attributeName="opacity" values="0.2;1;0.2" dur="2.4s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="0" y="130" width="150" height="1.5" fill="url(#streakL)">
+      <animate attributeName="opacity" values="1;0.2;1" dur="1.9s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="0" y="318" width="210" height="2" fill="url(#streakL)">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="2.9s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="940" y="108" width="260" height="2" fill="url(#streakR)">
+      <animate attributeName="opacity" values="1;0.2;1" dur="2.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="1050" y="146" width="150" height="1.5" fill="url(#streakR)">
+      <animate attributeName="opacity" values="0.2;1;0.2" dur="1.7s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="990" y="326" width="210" height="2" fill="url(#streakR)">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="2.6s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- core glow + ring -->
+  <circle cx="600" cy="200" r="190" fill="url(#core)"/>
+  <circle cx="600" cy="200" r="104" fill="none" stroke="#22e5ff" stroke-opacity="0.35" stroke-width="1.5"/>
+  <circle cx="600" cy="200" r="118" fill="none" stroke="#22e5ff" stroke-opacity="0.7" stroke-width="2" stroke-dasharray="3 14" filter="url(#glow)">
+    <animateTransform attributeName="transform" type="rotate" from="0 600 200" to="360 600 200" dur="40s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="600" cy="200" r="138" fill="none" stroke="#b86bff" stroke-opacity="0.5" stroke-width="1" stroke-dasharray="40 20 6 20">
+    <animateTransform attributeName="transform" type="rotate" from="360 600 200" to="0 600 200" dur="60s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- circuit traces: human side (green/cyan) -->
+  <g fill="none" stroke-width="2" stroke-linejoin="round" filter="url(#glow)">
+    <use xlink:href="#tr1" href="#tr1" stroke="#39ffb0" stroke-opacity="0.35"/>
+    <use xlink:href="#tr2" href="#tr2" stroke="#39ffb0" stroke-opacity="0.35"/>
+    <use xlink:href="#tr3" href="#tr3" stroke="#22e5ff" stroke-opacity="0.3"/>
+  </g>
+  <g fill="none" stroke="#39ffb0" stroke-width="2.5" stroke-dasharray="6 26" stroke-linecap="round" filter="url(#glow)">
+    <use xlink:href="#tr1" href="#tr1"><animate attributeName="stroke-dashoffset" from="0" to="-64" dur="1.6s" repeatCount="indefinite"/></use>
+    <use xlink:href="#tr2" href="#tr2"><animate attributeName="stroke-dashoffset" from="0" to="-64" dur="2.1s" repeatCount="indefinite"/></use>
+  </g>
+
+  <!-- circuit traces: AI side (magenta/amber), mirrored -->
+  <g transform="matrix(-1 0 0 1 1200 0)">
+    <g fill="none" stroke-width="2" stroke-linejoin="round" filter="url(#glow)">
+      <use xlink:href="#tr1" href="#tr1" stroke="#ff4fd8" stroke-opacity="0.35"/>
+      <use xlink:href="#tr2" href="#tr2" stroke="#ff4fd8" stroke-opacity="0.35"/>
+      <use xlink:href="#tr3" href="#tr3" stroke="#ffc83d" stroke-opacity="0.3"/>
+    </g>
+    <g fill="none" stroke="#ff4fd8" stroke-width="2.5" stroke-dasharray="6 26" stroke-linecap="round" filter="url(#glow)">
+      <use xlink:href="#tr1" href="#tr1"><animate attributeName="stroke-dashoffset" from="0" to="-64" dur="1.8s" repeatCount="indefinite"/></use>
+      <use xlink:href="#tr2" href="#tr2"><animate attributeName="stroke-dashoffset" from="0" to="-64" dur="1.5s" repeatCount="indefinite"/></use>
+    </g>
+  </g>
+
+  <!-- HUMAN figure -->
+  <g filter="url(#glow)" stroke="#39ffb0" stroke-width="2.5" fill="#39ffb0" fill-opacity="0.10" stroke-linejoin="round">
+    <circle cx="150" cy="196" r="24"/>
+    <path d="M96 296Q96 236 150 236Q204 236 204 296Z"/>
+    <path d="M124 188Q150 156 176 188" fill="none" stroke-width="2"/>
+  </g>
+  <text x="150" y="324" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="12" letter-spacing="4" fill="#39ffb0" fill-opacity="0.85">YOU</text>
+
+  <!-- AI figure -->
+  <g filter="url(#glow)" stroke="#ff4fd8" stroke-width="2.5" fill="#ff4fd8" fill-opacity="0.10" stroke-linejoin="round">
+    <rect x="1020" y="170" width="60" height="50" rx="12"/>
+    <path d="M1050 170V150" fill="none"/>
+    <circle cx="1050" cy="144" r="5"/>
+    <path d="M996 296Q996 238 1050 238Q1104 238 1104 296Z"/>
+  </g>
+  <g fill="#ffc83d" filter="url(#glow)">
+    <rect x="1031" y="188" width="10" height="10" rx="2">
+      <animate attributeName="height" values="10;10;2;10;10" keyTimes="0;0.9;0.94;0.98;1" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="188;188;192;188;188" keyTimes="0;0.9;0.94;0.98;1" dur="4s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="1059" y="188" width="10" height="10" rx="2">
+      <animate attributeName="height" values="10;10;2;10;10" keyTimes="0;0.9;0.94;0.98;1" dur="4s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="188;188;192;188;188" keyTimes="0;0.9;0.94;0.98;1" dur="4s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <text x="1050" y="324" text-anchor="middle" font-family="'SF Mono',Menlo,Consolas,monospace" font-size="12" letter-spacing="4" fill="#ff4fd8" fill-opacity="0.85">AGENT</text>
+
+  <!-- data packets flowing to the core -->
+  <g filter="url(#glow)">
+    <circle r="4" fill="#ffffff">
+      <animateMotion dur="2.6s" repeatCount="indefinite"><mpath xlink:href="#tr1" href="#tr1"/></animateMotion>
+    </circle>
+    <circle r="4" fill="#39ffb0">
+      <animateMotion dur="3.1s" begin="-1.2s" repeatCount="indefinite"><mpath xlink:href="#tr2" href="#tr2"/></animateMotion>
+    </circle>
+    <g transform="matrix(-1 0 0 1 1200 0)">
+      <circle r="4" fill="#ffffff">
+        <animateMotion dur="2.8s" begin="-0.6s" repeatCount="indefinite"><mpath xlink:href="#tr1" href="#tr1"/></animateMotion>
+      </circle>
+      <circle r="4" fill="#ff4fd8">
+        <animateMotion dur="3.3s" begin="-2s" repeatCount="indefinite"><mpath xlink:href="#tr2" href="#tr2"/></animateMotion>
+      </circle>
+    </g>
+  </g>
+
+  <!-- HUD panels -->
+  <g font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11">
+    <g transform="translate(30 24)">
+      <rect width="230" height="62" fill="#39ffb0" fill-opacity="0.04" stroke="#39ffb0" stroke-opacity="0.35"/>
+      <path d="M0 10V0H10M220 0H230V10M230 52V62H220M10 62H0V52" fill="none" stroke="#39ffb0" stroke-width="2"/>
+      <text x="14" y="20" fill="#39ffb0" letter-spacing="2">HUMAN // intent</text>
+      <text x="14" y="38" fill="#9fb4c8">&gt; taste, direction, why</text>
+      <text x="14" y="53" fill="#39ffb0" fill-opacity="0.8">ideas.flow = true<tspan fill="#39ffb0"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/> ▌</tspan></text>
+    </g>
+    <g transform="translate(940 24)">
+      <rect width="230" height="62" fill="#ff4fd8" fill-opacity="0.04" stroke="#ff4fd8" stroke-opacity="0.35"/>
+      <path d="M0 10V0H10M220 0H230V10M230 52V62H220M10 62H0V52" fill="none" stroke="#ff4fd8" stroke-width="2"/>
+      <text x="14" y="20" fill="#ff4fd8" letter-spacing="2">AGENT // execution</text>
+      <text x="14" y="38" fill="#9fb4c8">&gt; recall, draft, verify</text>
+      <text x="14" y="53" fill="#ff4fd8" fill-opacity="0.8">context.sync = ok</text>
+    </g>
+  </g>
+
+  <!-- title -->
+  <rect x="318" y="150" width="564" height="104" rx="6" fill="#04050d" fill-opacity="0.6"/>
+  <text x="600" y="214" text-anchor="middle" textLength="540" lengthAdjust="spacingAndGlyphs"
+        font-family="'Arial Black','Helvetica Neue',Impact,sans-serif" font-weight="900" font-size="68"
+        fill="#06081a" stroke="url(#titleGrad)" stroke-width="2.5" filter="url(#glowBig)" paint-order="stroke">AI WORKSPACE</text>
+  <text x="600" y="244" text-anchor="middle" textLength="500" lengthAdjust="spacing"
+        font-family="'SF Mono',Menlo,Consolas,monospace" font-size="13" letter-spacing="4" fill="#cfe9ff" fill-opacity="0.9">A CO-CREATION SPACE FOR HUMANS × AGENTS</text>
+
+  <!-- lifecycle ticker -->
+  <text x="600" y="383" text-anchor="middle" textLength="640" lengthAdjust="spacing"
+        font-family="'SF Mono',Menlo,Consolas,monospace" font-size="11" letter-spacing="3" fill="#b86bff" fill-opacity="0.85">START · IDEATE · CONSOLIDATE · TROUBLESHOOT · DOCUMENT · HANDOFF</text>
+
+  <!-- stars -->
+  <g fill="#ffffff">
+    <circle cx="330" cy="60" r="1.2" opacity="0.7"/><circle cx="470" cy="32" r="1" opacity="0.5"/>
+    <circle cx="720" cy="48" r="1.3" opacity="0.6"/><circle cx="880" cy="70" r="1" opacity="0.5"/>
+    <circle cx="300" cy="140" r="1" opacity="0.4"/><circle cx="905" cy="135" r="1.2" opacity="0.5"/>
+    <circle cx="560" cy="86" r="1" opacity="0.4"/><circle cx="650" cy="26" r="1.2" opacity="0.6"/>
+  </g>
+</svg>
