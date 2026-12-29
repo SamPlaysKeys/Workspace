@@ -55,8 +55,10 @@ These copies are sanitized for a public repository: the owner's email is
 `owner@example.com` and node addresses use documentation-style `100.64.0.x`
 values. The IP at `100.96.0.10` is an illustrative Service VIP, not an assigned
 address. No API tokens, OAuth client secrets, or credentials are included —
-secrets are referenced by environment-variable name only. The locally installed
-skills keep the lab-specific example values.
+secrets are referenced by environment-variable name only. The skills were
+removed from the installed Hermes skills folder; this artifact is now the
+single source of truth. Copy one back into `~/.hermes/skills/devops/` only when
+you want Hermes to auto-load it.
 
 ## Prerequisites
 
