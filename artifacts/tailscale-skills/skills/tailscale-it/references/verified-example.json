@@ -1,0 +1,57 @@
+{
+  "note": "Exact policy/snapshot/probes verified through the Tailground MCP on 2026-12-28. Valid: true, 0 errors, 0 warnings. run_policy_tests: 5/5 passed. check_access tag:client -> svc:mcp tcp/443 = allow. Probe gaps: icmp, udp, icmpv6 on the ip:[\"*\"] grant (not exercised, not denied). IAM/IPs are illustrative mock values, not a live tailnet.",
+  "policy": {
+    "tagOwners": {
+      "tag:hermes": ["owner@example.com"],
+      "tag:meadowblue": ["owner@example.com"],
+      "tag:ai": ["owner@example.com"],
+      "tag:aperture": ["owner@example.com"],
+      "tag:sandbox": ["owner@example.com"],
+      "tag:mcp": ["owner@example.com"],
+      "tag:client": ["owner@example.com"]
+    },
+    "grants": [
+      { "src": ["tag:hermes"], "dst": ["tag:ai"], "ip": ["tcp:443"] },
+      { "src": ["tag:hermes"], "dst": ["tag:meadowblue"], "ip": ["*"] },
+      { "src": ["owner@example.com"], "dst": ["tag:meadowblue"], "ip": ["tcp:22"] },
+      { "src": ["tag:ai"], "dst": ["tag:meadowblue"], "ip": ["tcp:22"] },
+      { "src": ["tag:client"], "dst": ["svc:mcp"], "ip": ["tcp:443"] }
+    ],
+    "ssh": [
+      { "action": "accept", "src": ["owner@example.com"], "dst": ["tag:meadowblue"], "users": ["blue"] },
+      { "action": "accept", "src": ["tag:ai"], "dst": ["tag:meadowblue"], "users": ["blue"] }
+    ],
+    "autoApprovers": { "services": { "svc:mcp": ["tag:mcp"] } },
+    "tests": [
+      { "src": "tag:hermes", "accept": ["tag:ai:443"], "deny": ["tag:ai:22"] },
+      { "src": "tag:client", "accept": ["100.96.0.10:443"], "deny": ["100.96.0.10:22"] },
+      { "src": "owner@example.com", "accept": ["tag:meadowblue:22"] }
+    ]
+  },
+  "snapshot": {
+    "users": [
+      { "id": 1, "email": "owner@example.com", "role": "admin" }
+    ],
+    "devices": [
+      { "id": 1, "name": "control-box", "user": "owner@example.com", "ipv4": "100.64.0.1", "os": "linux" },
+      { "id": 2, "name": "meadowblue", "tags": ["tag:hermes", "tag:meadowblue"], "ipv4": "100.64.0.2", "os": "linux" },
+      { "id": 3, "name": "ai", "tags": ["tag:ai", "tag:aperture"], "ipv4": "100.64.0.3", "os": "linux" },
+      { "id": 4, "name": "meadowred", "tags": ["tag:sandbox"], "ipv4": "100.64.0.4", "os": "linux" },
+      { "id": 5, "name": "mcp-client", "tags": ["tag:client"], "ipv4": "100.64.0.5", "os": "linux" },
+      { "id": 6, "name": "mcp-host", "tags": ["tag:mcp"], "ipv4": "100.64.0.6", "os": "linux" }
+    ],
+    "services": [
+      { "name": "svc:mcp", "vip": "100.96.0.10", "backends": [6] }
+    ]
+  },
+  "probes": [
+    { "name": "https", "proto": "tcp", "port": 443 },
+    { "name": "ssh", "proto": "tcp", "port": 22 }
+  ],
+  "verification": {
+    "validate_policy": "valid: true; errors: 0; warnings: 0; probeGaps: icmp/*, udp/*, icmpv6/* on device 2",
+    "run_policy_tests": "passed: true; passedCount: 5; total: 5",
+    "check_access": "src tag:client -> dst svc:mcp tcp/443 = allow",
+    "not_modeled": ["autoApprovers.services", "app-connector routing", "live posture integrations"]
+  }
+}

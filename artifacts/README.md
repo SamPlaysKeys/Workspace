@@ -26,7 +26,8 @@ artifacts/
 │   ├── openshift-upgrades/            # AI upgrade plan.md blueprints and upgrade execution artifacts
 │   ├── openshift-virtualization-upgrade/ # OCP Virtualization upgrade playbooks and ACM policies
 │   └── readiness-validation-ansible/  # Multi-play cluster readiness pattern + examples
-└── security/             # Security & sanitization skills (interactive secret & infra redaction)
+├── security/             # Security & sanitization skills (interactive secret & infra redaction)
+└── tailscale-skills/     # Hermes skills: joins, Services/ACL drafting, read-only what-if plans
 ```
 
 ## Usage
