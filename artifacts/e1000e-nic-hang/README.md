@@ -19,8 +19,10 @@ sudo install -m 0755 harden-e1000e.sh /usr/local/sbin/
 sudo /usr/local/sbin/harden-e1000e.sh --apply           # add pcie_aspm=off (needs reboot)
 ```
 
-Optional alerting: set `E1000E_ALERT_CMD` in the systemd unit (or `/etc/environment`)
-to a command that pings a Tailscale Serve webhook / chat bot when new hangs are found.
+Optional alerting, three ways:
+1. `E1000E_ALERT_CMD` on the host (fires whenever the monitor logs new hangs).
+2. A **script-only Hermes cron** (no LLM tokens): `artifacts/e1000e-nic-hang/nic-hang-watch.sh` as a `--no-agent` cron job — empty output = silent, alert only on new events.
+3. Tail `/var/log/e1000e-hang-monitor.log` from any other node.
 
 ## Verify
 
